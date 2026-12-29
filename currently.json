@@ -1,0 +1,4 @@
+{
+  "_comment": "Add items as { \"label\": \"Building\", \"text\": \"Short factual update\", \"link\": \"https://... or null\" }. The Currently section stays hidden while items is empty.",
+  "items": []
+}

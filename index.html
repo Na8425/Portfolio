@@ -3,74 +3,113 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Nabeel Ahamed V K — CS student specializing in Machine Learning, AI, and Web Development. Portfolio of AI-driven projects and internship-ready skills.">
+  <meta name="description" content="Nabeel Ahamed V K — Data Science student building ML systems, MLOps pipelines and data analyses. Seeking AI/ML, MLOps and data internships.">
   <title>Nabeel Ahamed V K | Portfolio</title>
+  <link rel="canonical" href="https://na8425.github.io/Portfolio/">
+  <meta name="theme-color" content="#0a0a0f">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:title" content="Nabeel Ahamed V K | Portfolio">
+  <meta property="og:description" content="Data Science student building ML systems, MLOps pipelines and data analyses. Seeking AI/ML, MLOps and data internships.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://na8425.github.io/Portfolio/">
+  <meta property="og:image" content="https://na8425.github.io/Portfolio/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nabeel Ahamed V K | Portfolio">
+  <meta name="twitter:description" content="Data Science student building ML systems, MLOps pipelines and data analyses.">
+  <meta name="twitter:image" content="https://na8425.github.io/Portfolio/assets/og-image.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Nabeel Ahamed V K",
+    "url": "https://na8425.github.io/Portfolio/",
+    "email": "mailto:nabeelahamed105@gmail.com",
+    "description": "Data Science student building ML systems, MLOps pipelines and data analyses.",
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "SRM Institute of Science and Technology"
+    },
+    "sameAs": [
+      "https://github.com/Na8425",
+      "https://www.linkedin.com/in/nabeel-ahamed-v-k-216730305/"
+    ]
+  }
+  </script>
+  <script>
+    (function(){try{var t=localStorage.getItem('portfolio-theme');var d=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t==='light'||t==='dark'?t:d);}catch(e){}})();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="styles.min.css">
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <div class="bg-gradient"></div>
   <div class="bg-grid"></div>
 
   <header class="header" id="header">
-    <nav class="nav container">
-      <a href="#home" class="logo">N<span>.</span></a>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+    <nav class="nav container" aria-label="Primary">
+      <a href="#home" class="logo">N<span>.</span><span class="visually-hidden"> — Nabeel Ahamed V K home</span></a>
+      <div class="nav-end">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Light mode (switch theme)" aria-pressed="false">Light</button>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </nav>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- Hero -->
     <section class="hero section" id="home">
-      <div class="container hero-content">
-        <p class="hero-greeting fade-in">Hello, I'm</p>
-        <h1 class="hero-name fade-in delay-1">Nabeel Ahamed V K</h1>
-        <p class="hero-title fade-in delay-2">
-          <span class="typing-text" id="typingText"></span>
-          <span class="cursor">|</span>
-        </p>
-        <p class="hero-desc fade-in delay-3">
-          Computer Science student with strong foundations in Data Structures, Python, Machine Learning,
-          and Web Development — seeking an internship to build scalable software and AI-driven applications.
-        </p>
-        <div class="hero-actions fade-in delay-4">
-          <a href="#projects" class="btn btn-primary">View My Work</a>
-          <a href="#contact" class="btn btn-outline">Get In Touch</a>
-          <a href="resume.pdf" class="btn btn-resume" download="Nabeel_Ahamed_VK_Resume.pdf">
-            <span class="btn-icon">&#8595;</span> Download Resume
-          </a>
-        </div>
-        <div class="hero-stats fade-in delay-5">
-          <div class="stat">
-            <span class="stat-number">4+</span>
-            <span class="stat-label">AI Projects</span>
-          </div>
-          <div class="stat">
-            <span class="stat-number">7.9</span>
-            <span class="stat-label">CGPA</span>
-          </div>
-          <div class="stat">
-            <span class="stat-number">2027</span>
-            <span class="stat-label">Graduation</span>
+      <div class="container hero-layout">
+        <div class="hero-content">
+          <h1 class="hero-name fade-in">Nabeel Ahamed V K</h1>
+          <p class="hero-title fade-in delay-1">
+            <span class="typing-text" id="typingText">ML</span>
+            <span class="cursor" id="typingCursor" aria-hidden="true">|</span>
+          </p>
+          <p class="hero-desc fade-in delay-2">
+            Data Science student building ML systems, MLOps pipelines and data analyses.
+          </p>
+          <div class="hero-actions fade-in delay-3">
+            <!-- TODO: Add latest PDF at assets/resume.pdf and remove the hidden attribute below. -->
+            <a href="assets/resume.pdf" class="btn btn-resume" download="Nabeel_Ahamed_VK_Resume.pdf" hidden>
+              <span class="btn-icon" aria-hidden="true">&#8595;</span> Resume
+            </a>
+            <a href="#projects" class="btn btn-primary">Projects</a>
+            <a href="#contact" class="btn btn-outline">Contact</a>
           </div>
         </div>
+        <!-- Populated dynamically from projects.json (space reserved to prevent layout shift) -->
+        <aside class="best-proof fade-in delay-3" id="bestProof" aria-labelledby="bestProofLabel"></aside>
       </div>
-      <div class="scroll-indicator">
-        <span>Scroll</span>
-        <div class="scroll-line"></div>
+    </section>
+
+    <!-- Results at a glance (populated from projects.json; space reserved to prevent layout shift) -->
+    <section class="results-glance" id="resultsGlance" aria-labelledby="resultsGlanceTitle">
+      <div class="container">
+        <div class="results-glance-header">
+          <h2 id="resultsGlanceTitle" class="results-glance-title">Results at a glance</h2>
+          <p class="results-glance-subtitle">Real numbers pulled directly from <code>projects.json</code>, each linked to its case study or source.</p>
+        </div>
+        <div class="results-glance-grid" id="resultsGlanceGrid"></div>
       </div>
     </section>
 
@@ -78,104 +117,60 @@
     <section class="section" id="about">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">About Me</span>
-          <h2 class="section-title">Who I Am</h2>
+          <span class="section-tag">About</span>
+          <h2 class="section-title">Background</h2>
         </div>
+        <!-- TODO: Add profile photo at assets/photo.jpg, then restore the .about-image block and add class "about-grid-with-photo" to .about-grid. -->
         <div class="about-grid">
-          <div class="about-image">
-            <div class="avatar-placeholder">
-              <span>N</span>
-            </div>
-            <div class="about-badge">Open to Internships</div>
-          </div>
           <div class="about-text">
             <p>
-              I'm a B.Tech Computer Science and Engineering (Data Science) student at
-              SRM Institute of Science and Technology with a passion for building scalable
-              software systems and AI-driven applications.
+              I'm a final-year B.Tech Computer Science and Engineering (Data Science) student at
+              SRM Institute of Science and Technology (2023 to 2027, CGPA 7.9/10).
             </p>
             <p>
-              I work across machine learning, generative AI, and full-stack development —
-              from LLM-powered code review tools to autonomous MLOps pipelines. I'm actively
-              seeking an internship to gain real-world industry experience.
+              My projects cover containerized LLM code review, time-series and statistical analysis
+              of UPI payment volumes, a distributed PostgreSQL/Redis job scheduler, and a team-built
+              healthcare MLOps pipeline.
+            </p>
+            <p class="about-roles">
+              <strong>Looking for:</strong> AI/ML, MLOps and data internships.
             </p>
             <ul class="about-details">
-              <li><strong>Education:</strong> B.Tech CSE (Data Science), SRM IST — Expected 2027</li>
-              <li><strong>CGPA:</strong> 7.9</li>
+              <li><strong>Education:</strong> B.Tech CSE (Data Science), SRM Institute of Science and Technology, 2023 to 2027, CGPA 7.9/10</li>
               <li><strong>Location:</strong> India</li>
-              <li><strong>Focus:</strong> Machine Learning, AI Workflows & Web Development</li>
               <li><strong>Status:</strong> Open to internship opportunities</li>
             </ul>
             <div class="about-actions">
-              <a href="#contact" class="btn btn-primary">Let's Connect</a>
-              <a href="resume.pdf" class="btn btn-outline" download="Nabeel_Ahamed_VK_Resume.pdf">
-                <span class="btn-icon">&#8595;</span> Download Resume
-              </a>
+              <a href="#projects" class="btn btn-primary">View projects</a>
+              <a href="#contact" class="btn btn-outline">Contact</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Skills -->
+    <!-- Skills (rendered dynamically from projects.json) -->
     <section class="section section-alt" id="skills">
       <div class="container">
         <div class="section-header">
           <span class="section-tag">Skills</span>
-          <h2 class="section-title">What I Work With</h2>
+          <h2 class="section-title">Backed by projects</h2>
+          <p class="section-subtitle">Every skill listed here comes directly from the tech stacks in <code>projects.json</code>, with the projects that use it.</p>
         </div>
-        <div class="skills-grid">
-          <div class="skill-card">
-            <div class="skill-icon">&#60;/&#62;</div>
-            <h3>Programming</h3>
-            <div class="skill-tags">
-              <span>Python</span>
-              <span>Java</span>
-              <span>C</span>
-              <span>C++</span>
-            </div>
-          </div>
-          <div class="skill-card">
-            <div class="skill-icon">&#129504;</div>
-            <h3>Machine Learning</h3>
-            <div class="skill-tags">
-              <span>PyTorch</span>
-              <span>Neural Networks</span>
-              <span>Transfer Learning</span>
-              <span>EDA</span>
-            </div>
-          </div>
-          <div class="skill-card">
-            <div class="skill-icon">&#128200;</div>
-            <h3>Libraries & Data</h3>
-            <div class="skill-tags">
-              <span>Pandas</span>
-              <span>NumPy</span>
-              <span>Scikit-learn</span>
-              <span>Matplotlib</span>
-            </div>
-          </div>
-          <div class="skill-card">
-            <div class="skill-icon">&#127760;</div>
-            <h3>Web & Database</h3>
-            <div class="skill-tags">
-              <span>HTML</span>
-              <span>CSS</span>
-              <span>JavaScript</span>
-              <span>SQL</span>
-            </div>
-          </div>
-          <div class="skill-card">
-            <div class="skill-icon">&#10024;</div>
-            <h3>AI & Tools</h3>
-            <div class="skill-tags">
-              <span>LLMs</span>
-              <span>Generative AI</span>
-              <span>Docker</span>
-              <span>LangChain</span>
-            </div>
-          </div>
+        <div class="skills-grid" id="skillsGrid">
+          <p class="projects-loading">Loading skills…</p>
         </div>
+      </div>
+    </section>
+
+    <!-- Currently (rendered from currently.json; hidden while empty) -->
+    <section class="section" id="currently" aria-labelledby="currentlyTitle" hidden>
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Now</span>
+          <h2 class="section-title" id="currentlyTitle">Currently</h2>
+        </div>
+        <ul class="currently-list" id="currentlyList"></ul>
       </div>
     </section>
 
@@ -184,76 +179,69 @@
       <div class="container">
         <div class="section-header">
           <span class="section-tag">Portfolio</span>
-          <h2 class="section-title">Featured Projects</h2>
+          <h2 class="section-title">Projects</h2>
         </div>
-        <div class="projects-grid">
-          <article class="project-card">
-            <div class="project-image project-image-1">
-              <div class="project-overlay">
-                <a href="https://github.com/Na8425/openCode-Review" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View OpenCodeReview on GitHub">View on GitHub</a>
-              </div>
-            </div>
-            <div class="project-content">
-              <h3>OpenCodeReview</h3>
-              <p>AI-powered automated code review system using LLMs to detect syntax errors, security vulnerabilities, and code quality issues. Integrated MCP for repository context and Docker for deployment.</p>
-              <div class="project-tags">
-                <span>LLMs</span>
-                <span>MCP</span>
-                <span>Docker</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-image project-image-2">
-            </div>
-            <div class="project-content">
-              <h3>Self-Healing MLOps Pipeline</h3>
-              <p>Autonomous healthcare MLOps platform using LangChain agents to detect model drift, retrain, and redeploy a ResNet18 chest X-ray diagnostic model with minimal human intervention.</p>
-              <div class="project-tags">
-                <span>LangChain</span>
-                <span>PyTorch</span>
-                <span>ResNet18</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-image project-image-3">
-            </div>
-            <div class="project-content">
-              <h3>AI Mock Interview System</h3>
-              <p>AI interview simulator generating role-based questions using LLMs with automated answer evaluation — reducing feedback time by 60%. Integrates resume analysis with interview simulation.</p>
-              <div class="project-tags">
-                <span>LLMs</span>
-                <span>Generative AI</span>
-                <span>NLP</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-image project-image-4">
-              <div class="project-overlay">
-                <a href="https://github.com/Na8425/FarmConnect" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View FarmConnect on GitHub">View on GitHub</a>
-              </div>
-            </div>
-            <div class="project-content">
-              <h3>FarmConnect</h3>
-              <p>A hyperlocal MERN marketplace connecting farmers directly with buyers in their community.</p>
-              <div class="project-tags">
-                <span>JavaScript</span>
-                <span>MERN</span>
-                <span>Marketplace</span>
-              </div>
-            </div>
-          </article>
+        <!-- TODO: Add screenshots under assets/screenshots/<project>-*.png and reference them in projects.json. -->
+        <!-- Cards are rendered dynamically from projects.json via script.js. -->
+        <div class="project-filters" role="group" aria-label="Filter projects">
+          <button type="button" class="filter-chip" data-filter="All" aria-pressed="true">All</button>
+          <button type="button" class="filter-chip" data-filter="ML/MLOps" aria-pressed="false">ML/MLOps</button>
+          <button type="button" class="filter-chip" data-filter="Data Analysis" aria-pressed="false">Data Analysis</button>
+          <button type="button" class="filter-chip" data-filter="Software" aria-pressed="false">Software</button>
         </div>
+        <p class="visually-hidden" id="projectFilterStatus" aria-live="polite">Showing all projects.</p>
+        <div id="projectGroups">
+          <p class="projects-loading" id="projectsLoading">Loading projects…</p>
+        </div>
+        <noscript>
+          <p class="projects-fallback">This section reads <code>projects.json</code>. Enable JavaScript to see the project cards.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section class="section section-alt" id="education" aria-labelledby="educationTitle">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Background</span>
+          <h2 class="section-title" id="educationTitle">Education &amp; Certifications</h2>
+        </div>
+        <ol class="timeline">
+          <li class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <p class="timeline-meta">2023 – 2027</p>
+              <h3 class="timeline-title">B.Tech in Computer Science and Engineering (Data Science)</h3>
+              <p class="timeline-org">SRM Institute of Science and Technology &middot; CGPA 7.9/10</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <h3 class="timeline-title">AWS Educate: Introduction to Generative AI</h3>
+              <p class="timeline-org">AWS Educate</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <h3 class="timeline-title">AI Workflows and Automation Workshop</h3>
+              <p class="timeline-org">NxtWave Academy</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <h3 class="timeline-title">CCBP 4.0 MCP Project</h3>
+              <p class="timeline-org">NxtWave</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
     <!-- Contact -->
-    <section class="section section-alt" id="contact">
+    <section class="section" id="contact">
       <div class="container">
         <div class="section-header">
           <span class="section-tag">Contact</span>
@@ -262,43 +250,50 @@
         <div class="contact-grid">
           <div class="contact-info">
             <p>
-              Looking for an internship in software development or AI/ML? I'd love to connect.
-              Reach out via email, phone, or the form below.
+              Looking for an intern in AI/ML, MLOps or data? Reach out by email or use the form.
             </p>
             <div class="contact-links">
-              <a href="mailto:nabeelahamed105@gmail.com" class="contact-item">
-                <span class="contact-icon">&#9993;</span>
-                <span>nabeelahamed105@gmail.com</span>
-              </a>
-              <a href="tel:+919995798017" class="contact-item">
-                <span class="contact-icon">&#128222;</span>
-                <span>+91 9995798017</span>
-              </a>
+              <div class="contact-item contact-item-email">
+                <a href="mailto:nabeelahamed105@gmail.com" class="contact-email-link">
+                  <span class="contact-icon" aria-hidden="true">&#9993;</span>
+                  <span>nabeelahamed105@gmail.com</span>
+                </a>
+                <button type="button" class="btn btn-outline copy-email-btn" id="copyEmailBtn" data-email="nabeelahamed105@gmail.com">Copy email</button>
+              </div>
+              <p class="copy-status" id="copyEmailStatus" aria-live="polite"></p>
               <a href="https://github.com/Na8425" target="_blank" rel="noopener noreferrer" class="contact-item">
-                <span class="contact-icon">&#128025;</span>
+                <span class="contact-icon" aria-hidden="true">&#8599;</span>
                 <span>github.com/Na8425</span>
               </a>
               <a href="https://www.linkedin.com/in/nabeel-ahamed-v-k-216730305/" target="_blank" rel="noopener noreferrer" class="contact-item">
-                <span class="contact-icon">&#128188;</span>
-                <span>linkedin.com/in/nabeel-ahamed-v-k</span>
+                <span class="contact-icon" aria-hidden="true">&#8599;</span>
+                <span>linkedin.com/in/nabeel-ahamed-v-k-216730305</span>
               </a>
             </div>
           </div>
-          <form class="contact-form" id="contactForm">
+          <form class="contact-form" id="contactForm" novalidate>
+            <!-- Spam-trap honeypot field (leave empty) -->
+            <div class="visually-hidden" aria-hidden="true">
+              <label for="website">Leave this field blank</label>
+              <input type="text" id="website" name="_gotcha" tabindex="-1" autocomplete="off">
+            </div>
             <div class="form-group">
               <label for="name">Name</label>
-              <input type="text" id="name" name="name" placeholder="Your name" required>
+              <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" required aria-describedby="nameError">
+              <p class="field-error" id="nameError" role="alert"></p>
             </div>
             <div class="form-group">
               <label for="email">Email</label>
-              <input type="email" id="email" name="email" placeholder="your@email.com" required>
+              <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="emailError">
+              <p class="field-error" id="emailError" role="alert"></p>
             </div>
             <div class="form-group">
               <label for="message">Message</label>
-              <textarea id="message" name="message" rows="5" placeholder="Your message..." required></textarea>
+              <textarea id="message" name="message" rows="5" placeholder="How can I help?" required aria-describedby="messageError"></textarea>
+              <p class="field-error" id="messageError" role="alert"></p>
             </div>
-            <button type="submit" class="btn btn-primary btn-full">Send Message</button>
-            <p class="form-note" id="formNote"></p>
+            <button type="submit" class="btn btn-primary btn-full" id="contactSubmit">Send message</button>
+            <p class="form-note" id="formNote" aria-live="polite"></p>
           </form>
         </div>
       </div>
@@ -307,7 +302,7 @@
 
   <footer class="footer">
     <div class="container footer-content">
-      <p>&copy; 2026 Nabeel Ahamed V K. Built with passion.</p>
+      <p>&copy; 2026 Nabeel Ahamed V K.</p>
       <div class="footer-links">
         <a href="https://github.com/Na8425" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/nabeel-ahamed-v-k-216730305/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -316,6 +311,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.min.js" defer></script>
 </body>
 </html>

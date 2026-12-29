@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://na8425.github.io/Portfolio/sitemap.xml

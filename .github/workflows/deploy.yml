@@ -24,13 +24,22 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Stage public site files
+        run: |
+          rm -rf _site
+          mkdir -p _site/projects _site/assets
+          cp index.html 404.html favicon.ico robots.txt sitemap.xml projects.json currently.json styles.min.css script.min.js case-study.min.js _site/
+          cp -r projects/* _site/projects/
+          cp -r assets/* _site/assets/
+          rm -rf _site/assets/originals
+
       - name: Setup Pages
         uses: actions/configure-pages@v4
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment
