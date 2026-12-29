@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmConnect — Case Study | Nabeel Ahamed V K</title>
+  <meta name="description" content="Hyperlocal MERN marketplace connecting small-scale farmers directly with nearby consumers using geospatial discovery, harvest pre-orders, and role-based JWT auth.">
+  <link rel="canonical" href="https://na8425.github.io/Portfolio/projects/farmconnect.html">
+  <meta name="theme-color" content="#0a0a0f">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta property="og:title" content="FarmConnect — Case Study | Nabeel Ahamed V K">
+  <meta property="og:description" content="Hyperlocal MERN marketplace connecting small-scale farmers directly with nearby consumers using geospatial discovery, harvest pre-orders, and role-based JWT auth.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://na8425.github.io/Portfolio/projects/farmconnect.html">
+  <meta property="og:image" content="https://na8425.github.io/Portfolio/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FarmConnect — Case Study | Nabeel Ahamed V K">
+  <meta name="twitter:description" content="Hyperlocal MERN marketplace connecting small-scale farmers directly with nearby consumers using geospatial discovery, harvest pre-orders, and role-based JWT auth.">
+  <meta name="twitter:image" content="https://na8425.github.io/Portfolio/assets/og-image.png">
+  <script>
+    (function(){try{var t=localStorage.getItem('portfolio-theme');var d=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t==='light'||t==='dark'?t:d);}catch(e){}})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="../styles.min.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="bg-gradient"></div>
+  <div class="bg-grid"></div>
+
+  <header class="header cs-header">
+    <nav class="nav container" aria-label="Primary">
+      <a href="../index.html" class="logo">N<span>.</span><span class="visually-hidden"> — Home</span></a>
+      <div class="nav-end">
+        <ul class="nav-links">
+          <li><a href="../index.html#projects">Projects</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Light mode (switch theme)" aria-pressed="false">Light</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="cs-main">
+    <article class="cs-container">
+      <!-- TODO:
+  - Add screenshots under assets/screenshots/farmconnect-*.webp
+  - Replace placeholder '[Your GitHub Repository Link here]' in FarmConnect's own README
+  - Add 2–3 sentences on what you learned
+-->
+      <nav class="cs-breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="../index.html#projects">Projects</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">FarmConnect</span>
+      </nav>
+
+      <header class="cs-hero">
+        <div class="project-meta"><span class="project-badge">Project</span><span class="project-category-label">Software</span></div>
+        <h1 class="cs-title">FarmConnect</h1>
+        <p class="cs-summary">Hyperlocal MERN marketplace connecting small-scale farmers directly with nearby consumers using geospatial discovery, harvest pre-orders, and role-based JWT auth.</p>
+        
+        <div class="cs-actions"><a class="btn btn-primary" href="https://github.com/Na8425/FarmConnect" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a><a class="btn btn-outline" href="https://farm-connect-eta.vercel.app" target="_blank" rel="noopener noreferrer">Live demo &#8599;</a></div>
+        
+        <div class="cs-tags" aria-label="Tech stack"><span>React</span><span>Vite</span><span>Tailwind CSS</span><span>React Router</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Mongoose</span><span>JWT</span></div>
+      </header>
+
+      <section class="cs-section" aria-labelledby="problem-heading">
+        <h2 id="problem-heading">Problem</h2>
+        <p>Small-scale farmers and local buyers typically trade through intermediaries, reducing farmer margins and raising consumer prices. FarmConnect provides a direct online marketplace with location-based produce discovery and harvest pre-orders.</p>
+      </section>
+      
+    <section class="cs-section" aria-labelledby="highlights-heading">
+      <h2 id="highlights-heading">Key highlights</h2>
+      <ul class="cs-highlights"><li>Separate Farmer and Consumer accounts protected with JWT and Bcrypt authentication.</li><li>Full produce CRUD for farmers, harvest-date pre-orders, and order-status tracking.</li><li>Location-based discovery powered by MongoDB 2dsphere geospatial indexing plus category and price filters.</li><li>Persistent shopping cart via localStorage and responsive React 18/Tailwind CSS frontend.</li></ul>
+    </section>
+      <section class="cs-section" aria-labelledby="approach-heading">
+        <h2 id="approach-heading">Approach</h2>
+        <p>Structured as a frontend/backend monorepo: a React 18 + Vite + Tailwind CSS client (React Router v6, Context API, Axios) communicates with a Node.js + Express REST API backed by MongoDB Atlas and Mongoose models for users, produce listings, and orders.</p>
+      </section>
+      
+      <section class="cs-section" aria-labelledby="arch-heading">
+        <h2 id="arch-heading">Architecture</h2>
+        <figure class="cs-arch-figure">
+          <ol class="cs-arch-flow" aria-label="Architecture flow">
+            
+          <li class="cs-arch-step">
+            <div class="cs-arch-box">
+              <strong>React Client</strong>
+              <span>React 18, Vite, Tailwind CSS, Router v6, Context API, Axios</span>
+            </div>
+            <span class="cs-arch-arrow" aria-hidden="true">&#8594;</span>
+          </li>
+          <li class="cs-arch-step">
+            <div class="cs-arch-box">
+              <strong>Express REST API</strong>
+              <span>Node.js, Express, JWT/Bcrypt auth, role middleware</span>
+            </div>
+            <span class="cs-arch-arrow" aria-hidden="true">&#8594;</span>
+          </li>
+          <li class="cs-arch-step">
+            <div class="cs-arch-box">
+              <strong>MongoDB Atlas</strong>
+              <span>Mongoose models (User, Produce, Order) + 2dsphere geo index</span>
+            </div>
+            
+          </li>
+          </ol>
+          <figcaption class="cs-arch-caption">Monorepo MERN layout summarized from the FarmConnect README. <a class="cs-link" href="https://github.com/Na8425/FarmConnect/blob/main/README.md" target="_blank" rel="noopener noreferrer">Source README &#8599;</a></figcaption>
+        </figure>
+      </section>
+      
+      <section class="cs-section" aria-labelledby="contribution-heading">
+        <h2 id="contribution-heading">What I built</h2>
+        <div class="cs-callout">
+          
+          <p>Solo project (only Na8425 appears in the default-branch contributor list).</p>
+        </div>
+      </section>
+      
+      <section class="cs-section" aria-labelledby="limitations-heading">
+        <h2 id="limitations-heading">Limitations</h2>
+        <p>The repository does not report active user counts, order volume, payment-gateway integration, or automated test coverage.</p>
+      </section>
+      
+      
+      
+    <section class="cs-section" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">Sources</h2>
+      <ul class="cs-sources"><li><a href="https://github.com/Na8425/FarmConnect" target="_blank" rel="noopener noreferrer">FarmConnect — GitHub repository</a></li><li><a href="https://github.com/Na8425/FarmConnect/blob/main/README.md" target="_blank" rel="noopener noreferrer">FarmConnect — README.md</a></li><li><a href="https://farm-connect-eta.vercel.app" target="_blank" rel="noopener noreferrer">farm-connect-eta.vercel.app</a></li></ul>
+    </section>
+
+      <nav class="cs-pager" aria-label="Case study navigation">
+        <a class="cs-pager-prev" href="ai-mock-interview.html">
+          <span class="cs-pager-label">&#8592; Previous project</span>
+          <span class="cs-pager-title">AI Mock Interview System</span>
+        </a>
+        <a class="btn btn-outline cs-pager-home" href="../index.html#projects">Back to projects</a>
+        <a class="cs-pager-next" href="opencodereview.html">
+          <span class="cs-pager-label">Next project &#8594;</span>
+          <span class="cs-pager-title">OpenCodeReview</span>
+        </a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Nabeel Ahamed V K.</p>
+      <div class="footer-links">
+        <a href="https://github.com/Na8425" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/nabeel-ahamed-v-k-216730305/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="#main-content">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../case-study.min.js" defer></script>
+</body>
+</html>

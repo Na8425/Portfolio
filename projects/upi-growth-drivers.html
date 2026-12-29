@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>UPI Growth Drivers Analysis — Case Study | Nabeel Ahamed V K</title>
-  <meta name="description" content="A study of India&#39;s UPI volumes: how much sits in the long-term trend, which festivals are associated with a shift, and whether policy dates show a step change.">
+  <meta name="description" content="End-to-end statistical and forecasting study across 2,054 daily NPCI UPI records separating long-term adoption, festival shifts, policy events, and 90-day forecasts.">
   <link rel="canonical" href="https://na8425.github.io/Portfolio/projects/upi-growth-drivers.html">
   <meta name="theme-color" content="#0a0a0f">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <meta property="og:title" content="UPI Growth Drivers Analysis — Case Study | Nabeel Ahamed V K">
-  <meta property="og:description" content="A study of India&#39;s UPI volumes: how much sits in the long-term trend, which festivals are associated with a shift, and whether policy dates show a step change.">
+  <meta property="og:description" content="End-to-end statistical and forecasting study across 2,054 daily NPCI UPI records separating long-term adoption, festival shifts, policy events, and 90-day forecasts.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://na8425.github.io/Portfolio/projects/upi-growth-drivers.html">
   <meta property="og:image" content="https://na8425.github.io/Portfolio/assets/og-image.png">
@@ -19,7 +19,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="UPI Growth Drivers Analysis — Case Study | Nabeel Ahamed V K">
-  <meta name="twitter:description" content="A study of India&#39;s UPI volumes: how much sits in the long-term trend, which festivals are associated with a shift, and whether policy dates show a step change.">
+  <meta name="twitter:description" content="End-to-end statistical and forecasting study across 2,054 daily NPCI UPI records separating long-term adoption, festival shifts, policy events, and 90-day forecasts.">
   <meta name="twitter:image" content="https://na8425.github.io/Portfolio/assets/og-image.png">
   <script>
     (function(){try{var t=localStorage.getItem('portfolio-theme');var d=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t==='light'||t==='dark'?t:d);}catch(e){}})();
@@ -52,10 +52,8 @@
   <main id="main-content" class="cs-main">
     <article class="cs-container">
       <!-- TODO:
-  - Add dashboard screenshots. The README still points at dashboard/screenshots placeholders.
-  - Add a public dashboard URL if you deploy the Streamlit app. None is listed on the repository.
-  - Optional demo clip: assets/demo/upi-growth-drivers.mp4 or .gif
-  - Verify the architecture box diagram against the repository
+  - Deploy dashboard/app.py to Streamlit Community Cloud for a live demo button
+  - Capture screenshots from Streamlit & Power BI into assets/screenshots/upi-growth-drivers-*.webp
   - Add 2–3 sentences on what you learned
 -->
       <nav class="cs-breadcrumb" aria-label="Breadcrumb">
@@ -69,19 +67,25 @@
       <header class="cs-hero">
         <div class="project-meta"><span class="project-badge project-badge-featured">Featured</span><span class="project-category-label">Data Analysis</span></div>
         <h1 class="cs-title">UPI Growth Drivers Analysis</h1>
-        <p class="cs-summary">A study of India&#39;s UPI volumes: how much sits in the long-term trend, which festivals are associated with a shift, and whether policy dates show a step change.</p>
+        <p class="cs-summary">End-to-end statistical and forecasting study across 2,054 daily NPCI UPI records separating long-term adoption, festival shifts, policy events, and 90-day forecasts.</p>
         
         <div class="cs-actions"><a class="btn btn-primary" href="https://github.com/Na8425/UPI-Growth-Drivers-Analysis" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a></div>
+        <p class="cs-demo-note">No public live URL yet: the 4-page Streamlit app runs locally (python -m streamlit run dashboard/app.py) and is ready to deploy on Streamlit Community Cloud.</p>
         <div class="cs-tags" aria-label="Tech stack"><span>Python</span><span>PostgreSQL</span><span>SQL</span><span>Pandas</span><span>NumPy</span><span>statsmodels</span><span>scikit-learn</span><span>Streamlit</span><span>Jupyter</span><span>Power BI</span></div>
       </header>
 
       <section class="cs-section" aria-labelledby="problem-heading">
         <h2 id="problem-heading">Problem</h2>
-        <p>The repository asks what drives India&#39;s UPI payment growth: how much comes from underlying adoption, how much from seasonality and festivals, and what policy announcements change.</p>
+        <p>Raw monthly UPI totals mix underlying adoption, calendar effects, payday surges, and festivals—making naive pre/post charts around RBI/NPCI announcements look positive simply because UPI grows monotonically. This project isolates how much growth comes from trend versus seasonality and festivals, tests whether policy dates produce measurable step changes, and benchmarks leakage-free forecasts.</p>
       </section>
+      
+    <section class="cs-section" aria-labelledby="highlights-heading">
+      <h2 id="highlights-heading">Key highlights</h2>
+      <ul class="cs-highlights"><li>Validated 2,054 continuous daily records (May 2021 – Dec 2026) and 128 monthly records (Apr 2016 – Nov 2026) in PostgreSQL; all 67 complete overlapping months reconcile within 0.0037% of NPCI totals.</li><li>Found average daily volume tripled (+208.3%) from 2022 to 2025 while average ticket size fell -23.0% (Rs 1,704.01 to Rs 1,312.48), meaning transaction frequency drove 116.6%–144.4% of net annual value growth.</li><li>Tested 14 verified policy dates with interrupted time series against 20 random placebo dates; 0 of 14 separated reliably from background trend and noise (reported honestly as inconclusive).</li><li>Delivered reproducible Makefile pipeline, 11/11 passing pytest tests, a 4-page Streamlit app, and a Power BI build guide.</li></ul>
+    </section>
       <section class="cs-section" aria-labelledby="approach-heading">
         <h2 id="approach-heading">Approach</h2>
-        <p>NPCI daily and monthly statistics are loaded into PostgreSQL. SQL builds calendar features. Notebooks decompose growth, estimate festival associations with Newey-West standard errors and a multiple-testing correction, compare policy dates with placebo dates, and score forecasts against seasonal-naive baselines. A Streamlit app and a Power BI guide sit on the same outputs.</p>
+        <p>Official NPCI daily and monthly CSVs are loaded into PostgreSQL, where SQL calendar views compute 7-day and 28-day moving averages and exact 364-day weekday-aligned year-over-year joins (matching the same weekday 52 weeks earlier). Python notebooks perform additive log growth decomposition, weekly STL decomposition, Newey-West HAC festival regressions with Holm-Bonferroni multiple-testing correction, interrupted time series against 20 placebo dates, and 7-origin rolling forecasting across 7d, 30d, and 90d horizons.</p>
       </section>
       
       <section class="cs-section" aria-labelledby="arch-heading">
@@ -91,34 +95,34 @@
             
           <li class="cs-arch-step">
             <div class="cs-arch-box">
-              <strong>NPCI Data</strong>
-              <span>Daily &amp; monthly UPI statistics</span>
+              <strong>Official Data</strong>
+              <span>NPCI daily (2,054d) &amp; monthly (128m), 47 festival dates, 16 policy events</span>
             </div>
             <span class="cs-arch-arrow" aria-hidden="true">&#8594;</span>
           </li>
           <li class="cs-arch-step">
             <div class="cs-arch-box">
-              <strong>PostgreSQL</strong>
-              <span>Storage + SQL calendar features</span>
+              <strong>PostgreSQL Views</strong>
+              <span>RANGE averages, 364d weekday joins &amp; validation invariants</span>
             </div>
             <span class="cs-arch-arrow" aria-hidden="true">&#8594;</span>
           </li>
           <li class="cs-arch-step">
             <div class="cs-arch-box">
               <strong>Analysis Notebooks</strong>
-              <span>STL, HAC festival tests, policy vs placebo, forecasts</span>
+              <span>STL, HAC festival tests, ITS vs 20 placebos, rolling forecasts</span>
             </div>
             <span class="cs-arch-arrow" aria-hidden="true">&#8594;</span>
           </li>
           <li class="cs-arch-step">
             <div class="cs-arch-box">
-              <strong>Reporting Layer</strong>
-              <span>Streamlit app + Power BI guide</span>
+              <strong>Dashboards</strong>
+              <span>4-page Streamlit app + Power BI star-schema guide</span>
             </div>
             
           </li>
           </ol>
-          <figcaption class="cs-arch-caption">Analysis pipeline summarized from the UPI Growth Drivers README (please verify). <a class="cs-link" href="https://github.com/Na8425/UPI-Growth-Drivers-Analysis/blob/main/README.md" target="_blank" rel="noopener noreferrer">Source README &#8599;</a></figcaption>
+          <figcaption class="cs-arch-caption">Reproducible analytics pipeline from official NPCI CSVs to econometric notebooks, Streamlit, and Power BI. <a class="cs-link" href="https://github.com/Na8425/UPI-Growth-Drivers-Analysis/blob/main/README.md" target="_blank" rel="noopener noreferrer">Source README &#8599;</a></figcaption>
         </figure>
       </section>
       
@@ -127,41 +131,47 @@
       <div class="cs-results-grid">
         <div class="cs-result-card">
           <span class="cs-result-value">99.23%</span>
-          <p class="cs-result-label">of the variance in log daily volume is in the long-term trend</p>
-          <p class="cs-result-measure">STL decomposition of log daily UPI volume (reported in repository README).</p>
-          <a class="cs-link" href="https://github.com/Na8425/UPI-Growth-Drivers-Analysis/blob/main/README.md" target="_blank" rel="noopener noreferrer">UPI Growth Drivers README, STL result &#8599;</a>
+          <p class="cs-result-label">of variance in log daily volume sits in the long-term trend</p>
+          <p class="cs-result-measure">Weekly STL decomposition (period=7, robust=True) on 2,054 daily log-volume observations.</p>
+          <a class="cs-link" href="https://github.com/Na8425/UPI-Growth-Drivers-Analysis/blob/main/README.md" target="_blank" rel="noopener noreferrer">UPI README — Key Results (STL) &#8599;</a>
         </div>
         <div class="cs-result-card">
           <span class="cs-result-value">+11.58%</span>
-          <p class="cs-result-label">Diwali is associated with this change in daily volume</p>
-          <p class="cs-result-measure">Festival regression with Newey-West HAC standard errors and multiple-testing correction (association, not causation).</p>
-          <a class="cs-link" href="https://github.com/Na8425/UPI-Growth-Drivers-Analysis/blob/main/README.md" target="_blank" rel="noopener noreferrer">UPI Growth Drivers README, festival HAC regression &#8599;</a>
+          <p class="cs-result-label">Diwali is associated with this shift in daily volume (Holi: -4.54%)</p>
+          <p class="cs-result-measure">Newey-West HAC regression (maxlags=14) with Holm-Bonferroni correction (Holm p &lt; 0.001; association, not causation).</p>
+          <a class="cs-link" href="https://github.com/Na8425/UPI-Growth-Drivers-Analysis/blob/main/README.md" target="_blank" rel="noopener noreferrer">UPI README — Festival Associations &#8599;</a>
         </div>
         <div class="cs-result-card">
           <span class="cs-result-value">2.30% MAPE</span>
-          <p class="cs-result-label">7-day forecast error for seasonal naive plus growth, against 4.81% for a 7-day seasonal naive</p>
-          <p class="cs-result-measure">Rolling-origin 7-day forecast evaluation against a 7-day seasonal-naive baseline.</p>
-          <a class="cs-link" href="https://github.com/Na8425/UPI-Growth-Drivers-Analysis/blob/main/README.md" target="_blank" rel="noopener noreferrer">UPI Growth Drivers README, rolling-origin forecast table &#8599;</a>
+          <p class="cs-result-label">7-day forecast error for seasonal naive + growth, vs 4.81% for 7-day seasonal naive</p>
+          <p class="cs-result-measure">Leakage-free rolling-origin evaluation across 7 origins over the final 12 months.</p>
+          <a class="cs-link" href="https://github.com/Na8425/UPI-Growth-Drivers-Analysis/blob/main/README.md" target="_blank" rel="noopener noreferrer">UPI README — Rolling-Origin Forecasts &#8599;</a>
+        </div>
+        <div class="cs-result-card">
+          <span class="cs-result-value">0 / 14 events</span>
+          <p class="cs-result-label">verified policy announcements showed a detectable macro step change vs placebo dates</p>
+          <p class="cs-result-measure">Interrupted time series (±60d and ±120d windows, HAC errors) compared against 20 random placebo dates.</p>
+          <a class="cs-link" href="https://github.com/Na8425/UPI-Growth-Drivers-Analysis/blob/main/README.md" target="_blank" rel="noopener noreferrer">UPI README — Policy Event Verdicts &#8599;</a>
         </div></div>
     </section>
       <section class="cs-section" aria-labelledby="contribution-heading">
         <h2 id="contribution-heading">What I built</h2>
         <div class="cs-callout">
           
-          <p>GitHub&#39;s contributor list for the default branch contains only Na8425. The README does not break the work into modules by person.</p>
+          <p>Solo project (only Na8425 appears in the default-branch contributor list).</p>
         </div>
       </section>
       
       <section class="cs-section" aria-labelledby="limitations-heading">
         <h2 id="limitations-heading">Limitations</h2>
-        <p>The README&#39;s policy tests are inconclusive: the verified announcement dates do not separate from placebo noise. The same README says the banks-live correlation is descriptive co-movement, not evidence of causation. Festival wording on this site says associated with, not caused by.</p>
+        <p>NPCI publishes aggregate totals only (no P2P vs P2M, UPI Lite, or app-level breakdown), so product launches may affect niche segments without appearing at macro scale. Residual autocorrelation (DW = 0.45) persists from monthly payday surges (days 1–5), lunar holidays shift ~11 days earlier yearly, and some policy dates sit 8–11 days apart. All festival and banks-live (r = 0.9790) findings describe associations, not causation.</p>
       </section>
       
       
       
     <section class="cs-section" aria-labelledby="sources-heading">
       <h2 id="sources-heading">Sources</h2>
-      <ul class="cs-sources"><li><a href="https://github.com/Na8425/UPI-Growth-Drivers-Analysis/blob/main/README.md" target="_blank" rel="noopener noreferrer">UPI-Growth-Drivers-Analysis — README.md</a></li><li><a href="https://github.com/Na8425/UPI-Growth-Drivers-Analysis/blob/main/requirements.txt" target="_blank" rel="noopener noreferrer">UPI-Growth-Drivers-Analysis — requirements.txt</a></li></ul>
+      <ul class="cs-sources"><li><a href="https://github.com/Na8425/UPI-Growth-Drivers-Analysis" target="_blank" rel="noopener noreferrer">UPI-Growth-Drivers-Analysis — GitHub repository</a></li><li><a href="https://github.com/Na8425/UPI-Growth-Drivers-Analysis/blob/main/README.md" target="_blank" rel="noopener noreferrer">UPI-Growth-Drivers-Analysis — README.md</a></li><li><a href="https://github.com/Na8425/UPI-Growth-Drivers-Analysis/blob/main/requirements.txt" target="_blank" rel="noopener noreferrer">UPI-Growth-Drivers-Analysis — requirements.txt</a></li></ul>
     </section>
 
       <nav class="cs-pager" aria-label="Case study navigation">

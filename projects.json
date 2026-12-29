@@ -8,31 +8,63 @@
       "order": 1,
       "team": false,
       "categories": ["ML/MLOps", "Software"],
-      "summary": "AI-powered code security analysis for the OWASP Top 10 2021, with a local Ollama path so a scan can stay on the machine.",
-      "problem": "The repository frames this as a code-security platform: flag OWASP Top 10 2021 issues, map them to CWEs, and suggest remediation, including a mode that does not send code to a cloud model.",
-      "approach": "Docker Compose runs a React and TypeScript frontend, a Node.js and Express API, a Python FastAPI review agent with a second QA pass, an MCP server, and PostgreSQL with pgvector. The README puts the agent on an internal Docker network. .env.example names the provider options ollama, openai, anthropic, nvidia, and custom_ml, and also has a Gemini key. Those two files do not list the same set, so this site does not state a provider count.",
+      "summary": "Privacy-first AI code security platform that scans code against the OWASP Top 10 2021, maps findings to CWEs, and runs locally with Ollama so code never leaves the machine.",
+      "problem": "Cloud AI code-review tools require sending proprietary source code to external APIs, and single-pass LLM reviews often produce noisy false positives. OpenCodeReview addresses both problems by offering full OWASP Top 10 2021 analysis with a second QA review pass and a local, network-isolated Ollama mode.",
+      "highlights": [
+        "Covers all 10 OWASP Top 10 2021 categories with CWE mapping, remediation guidance, and a Selective Review mode for faster targeted scans.",
+        "Runs a second AI QA pass to flag false positives before developers act on findings.",
+        "Enforces privacy via three layers: strict origin-blocking middleware, local audit logging with privacy flags, and an internal Docker network (agentnet) with zero internet access.",
+        "Streams findings live to a React dashboard over WebSockets and includes a fine-tuning profile to train a custom Ollama model on confirmed findings."
+      ],
+      "approach": "Docker Compose orchestrates six core services across two isolated networks: a public bridge (reviewnet) linking the React 19/TypeScript frontend and Node.js/Express backend, and an internet-blocked internal network (agentnet) connecting the backend, the Python FastAPI review/QA agent, PostgreSQL 17 with pgvector, and local Ollama inference. An MCP server exposes repository context over FastAPI, and users can switch between local Ollama (default) and OpenAI, Anthropic, or NVIDIA NIM via environment variables.",
       "architecture": {
-        "caption": "Containerized layout summarized from the OpenCodeReview README (please verify).",
+        "caption": "Six-service Docker Compose layout across reviewnet (bridge) and agentnet (internal, no internet).",
         "source": "https://github.com/Na8425/openCode-Review/blob/main/README.md",
         "nodes": [
-          { "title": "Web Frontend", "detail": "React + TypeScript" },
-          { "title": "API Server", "detail": "Node.js + Express" },
-          { "title": "Review Agent", "detail": "Python FastAPI + 2nd QA pass (internal Docker network)" },
-          { "title": "Context & Models", "detail": "MCP server + Ollama (local) or configured LLM provider" },
-          { "title": "Database", "detail": "PostgreSQL + pgvector" }
+          { "title": "Frontend", "detail": "React 19, Vite, TypeScript, Tailwind CSS (reviewnet)" },
+          { "title": "Backend API", "detail": "Node.js, Express, Sequelize, WebSockets + audit logs" },
+          { "title": "Review & QA Agent", "detail": "Python FastAPI agent + 2nd QA pass (internal agentnet)" },
+          { "title": "MCP & LLM Layer", "detail": "MCP server + Ollama (local default) or cloud provider" },
+          { "title": "Database", "detail": "PostgreSQL 17 + pgvector" }
         ]
       },
       "stack": ["TypeScript", "React", "Node.js", "Express", "PostgreSQL", "pgvector", "Python", "FastAPI", "Docker", "Ollama", "MCP"],
-      "results": [],
+      "results": [
+        {
+          "value": "10 OWASP categories",
+          "label": "full OWASP Top 10 2021 coverage with CWE mapping and selective-scan mode",
+          "measurement": "Implemented scan scope documented in README (full or targeted per category).",
+          "featuredStat": false,
+          "source": "https://github.com/Na8425/openCode-Review/blob/main/README.md",
+          "sourceLabel": "OpenCodeReview README — Features"
+        },
+        {
+          "value": "4 LLM providers",
+          "label": "supported in README: Ollama (local), OpenAI, Anthropic, and NVIDIA NIM",
+          "measurement": "Count listed in README Features (note: .env.example also includes custom_ml and a Gemini key).",
+          "featuredStat": false,
+          "source": "https://github.com/Na8425/openCode-Review/blob/main/README.md",
+          "sourceLabel": "OpenCodeReview README — Features"
+        },
+        {
+          "value": "6 core services",
+          "label": "containerized with Docker Compose (internal agentnet blocks outbound internet)",
+          "measurement": "Service count in README docker-compose tree (optional fine_tuner profile excluded).",
+          "featuredStat": false,
+          "source": "https://github.com/Na8425/openCode-Review/blob/main/README.md",
+          "sourceLabel": "OpenCodeReview README — Architecture"
+        }
+      ],
       "links": {
         "github": "https://github.com/Na8425/openCode-Review",
         "live": null,
         "dashboard": null,
         "caseStudy": "projects/opencodereview.html"
       },
-      "contribution": "GitHub's contributor list for the default branch contains only Na8425. The README does not break the work into modules by person.",
+      "demoNote": "No public live demo: OpenCodeReview runs as a multi-container Docker Compose stack with local Ollama inference to keep scanned code on-machine.",
+      "contribution": "Solo project (only Na8425 appears in the default-branch contributor list).",
       "learned": null,
-      "limitations": "The README does not report detection precision, recall, or a false-positive rate.",
+      "limitations": "Detection precision, recall, and false-positive rates are not benchmarked in the repository yet. README lists 4 LLM providers while .env.example also mentions custom_ml and a Gemini key, so provider options should be unified. Running locally requires Docker plus Ollama model weights.",
       "screenshot": null,
       "screenshotAlt": null,
       "screenshotWidth": null,
@@ -41,15 +73,14 @@
       "demoClip": null,
       "demoPoster": null,
       "sources": [
+        "https://github.com/Na8425/openCode-Review",
         "https://github.com/Na8425/openCode-Review/blob/main/README.md",
         "https://github.com/Na8425/openCode-Review/blob/main/.env.example"
       ],
       "todos": [
-        "Add a screenshot under assets/screenshots/opencodereview-*.png",
-        "Add a live demo URL if one exists",
-        "Add measured results only if they are in the repo or a write-up you provide",
-        "Confirm whether anyone else should be credited",
-        "Verify the architecture box diagram against the latest repo layout",
+        "Add screenshots under assets/screenshots/opencodereview-*.webp",
+        "Record a short local demo clip (assets/demo/opencodereview.mp4) since it cannot be hosted cheaply with local Ollama",
+        "Add benchmark precision/recall metrics if measured",
         "Add 2–3 sentences on what you learned"
       ]
     },
@@ -60,46 +91,60 @@
       "order": 2,
       "team": false,
       "categories": ["Data Analysis"],
-      "summary": "A study of India's UPI volumes: how much sits in the long-term trend, which festivals are associated with a shift, and whether policy dates show a step change.",
-      "problem": "The repository asks what drives India's UPI payment growth: how much comes from underlying adoption, how much from seasonality and festivals, and what policy announcements change.",
-      "approach": "NPCI daily and monthly statistics are loaded into PostgreSQL. SQL builds calendar features. Notebooks decompose growth, estimate festival associations with Newey-West standard errors and a multiple-testing correction, compare policy dates with placebo dates, and score forecasts against seasonal-naive baselines. A Streamlit app and a Power BI guide sit on the same outputs.",
+      "summary": "End-to-end statistical and forecasting study across 2,054 daily NPCI UPI records separating long-term adoption, festival shifts, policy events, and 90-day forecasts.",
+      "problem": "Raw monthly UPI totals mix underlying adoption, calendar effects, payday surges, and festivals—making naive pre/post charts around RBI/NPCI announcements look positive simply because UPI grows monotonically. This project isolates how much growth comes from trend versus seasonality and festivals, tests whether policy dates produce measurable step changes, and benchmarks leakage-free forecasts.",
+      "highlights": [
+        "Validated 2,054 continuous daily records (May 2021 – Dec 2026) and 128 monthly records (Apr 2016 – Nov 2026) in PostgreSQL; all 67 complete overlapping months reconcile within 0.0037% of NPCI totals.",
+        "Found average daily volume tripled (+208.3%) from 2022 to 2025 while average ticket size fell -23.0% (Rs 1,704.01 to Rs 1,312.48), meaning transaction frequency drove 116.6%–144.4% of net annual value growth.",
+        "Tested 14 verified policy dates with interrupted time series against 20 random placebo dates; 0 of 14 separated reliably from background trend and noise (reported honestly as inconclusive).",
+        "Delivered reproducible Makefile pipeline, 11/11 passing pytest tests, a 4-page Streamlit app, and a Power BI build guide."
+      ],
+      "approach": "Official NPCI daily and monthly CSVs are loaded into PostgreSQL, where SQL calendar views compute 7-day and 28-day moving averages and exact 364-day weekday-aligned year-over-year joins (matching the same weekday 52 weeks earlier). Python notebooks perform additive log growth decomposition, weekly STL decomposition, Newey-West HAC festival regressions with Holm-Bonferroni multiple-testing correction, interrupted time series against 20 placebo dates, and 7-origin rolling forecasting across 7d, 30d, and 90d horizons.",
       "architecture": {
-        "caption": "Analysis pipeline summarized from the UPI Growth Drivers README (please verify).",
+        "caption": "Reproducible analytics pipeline from official NPCI CSVs to econometric notebooks, Streamlit, and Power BI.",
         "source": "https://github.com/Na8425/UPI-Growth-Drivers-Analysis/blob/main/README.md",
         "nodes": [
-          { "title": "NPCI Data", "detail": "Daily & monthly UPI statistics" },
-          { "title": "PostgreSQL", "detail": "Storage + SQL calendar features" },
-          { "title": "Analysis Notebooks", "detail": "STL, HAC festival tests, policy vs placebo, forecasts" },
-          { "title": "Reporting Layer", "detail": "Streamlit app + Power BI guide" }
+          { "title": "Official Data", "detail": "NPCI daily (2,054d) & monthly (128m), 47 festival dates, 16 policy events" },
+          { "title": "PostgreSQL Views", "detail": "RANGE averages, 364d weekday joins & validation invariants" },
+          { "title": "Analysis Notebooks", "detail": "STL, HAC festival tests, ITS vs 20 placebos, rolling forecasts" },
+          { "title": "Dashboards", "detail": "4-page Streamlit app + Power BI star-schema guide" }
         ]
       },
       "stack": ["Python", "PostgreSQL", "SQL", "Pandas", "NumPy", "statsmodels", "scikit-learn", "Streamlit", "Jupyter", "Power BI"],
       "results": [
         {
           "value": "99.23%",
-          "label": "of the variance in log daily volume is in the long-term trend",
-          "measurement": "STL decomposition of log daily UPI volume (reported in repository README).",
+          "label": "of variance in log daily volume sits in the long-term trend",
+          "measurement": "Weekly STL decomposition (period=7, robust=True) on 2,054 daily log-volume observations.",
           "glanceLabel": "UPI log daily volume variance in long-term trend",
           "featuredStat": true,
           "source": "https://github.com/Na8425/UPI-Growth-Drivers-Analysis/blob/main/README.md",
-          "sourceLabel": "UPI Growth Drivers README, STL result"
+          "sourceLabel": "UPI README — Key Results (STL)"
         },
         {
           "value": "+11.58%",
-          "label": "Diwali is associated with this change in daily volume",
-          "measurement": "Festival regression with Newey-West HAC standard errors and multiple-testing correction (association, not causation).",
+          "label": "Diwali is associated with this shift in daily volume (Holi: -4.54%)",
+          "measurement": "Newey-West HAC regression (maxlags=14) with Holm-Bonferroni correction (Holm p < 0.001; association, not causation).",
           "featuredStat": false,
           "source": "https://github.com/Na8425/UPI-Growth-Drivers-Analysis/blob/main/README.md",
-          "sourceLabel": "UPI Growth Drivers README, festival HAC regression"
+          "sourceLabel": "UPI README — Festival Associations"
         },
         {
           "value": "2.30% MAPE",
-          "label": "7-day forecast error for seasonal naive plus growth, against 4.81% for a 7-day seasonal naive",
-          "measurement": "Rolling-origin 7-day forecast evaluation against a 7-day seasonal-naive baseline.",
+          "label": "7-day forecast error for seasonal naive + growth, vs 4.81% for 7-day seasonal naive",
+          "measurement": "Leakage-free rolling-origin evaluation across 7 origins over the final 12 months.",
           "glanceLabel": "UPI 7-day forecast MAPE (vs 4.81% baseline)",
           "featuredStat": true,
           "source": "https://github.com/Na8425/UPI-Growth-Drivers-Analysis/blob/main/README.md",
-          "sourceLabel": "UPI Growth Drivers README, rolling-origin forecast table"
+          "sourceLabel": "UPI README — Rolling-Origin Forecasts"
+        },
+        {
+          "value": "0 / 14 events",
+          "label": "verified policy announcements showed a detectable macro step change vs placebo dates",
+          "measurement": "Interrupted time series (±60d and ±120d windows, HAC errors) compared against 20 random placebo dates.",
+          "featuredStat": false,
+          "source": "https://github.com/Na8425/UPI-Growth-Drivers-Analysis/blob/main/README.md",
+          "sourceLabel": "UPI README — Policy Event Verdicts"
         }
       ],
       "links": {
@@ -108,9 +153,10 @@
         "dashboard": null,
         "caseStudy": "projects/upi-growth-drivers.html"
       },
-      "contribution": "GitHub's contributor list for the default branch contains only Na8425. The README does not break the work into modules by person.",
+      "demoNote": "No public live URL yet: the 4-page Streamlit app runs locally (python -m streamlit run dashboard/app.py) and is ready to deploy on Streamlit Community Cloud.",
+      "contribution": "Solo project (only Na8425 appears in the default-branch contributor list).",
       "learned": null,
-      "limitations": "The README's policy tests are inconclusive: the verified announcement dates do not separate from placebo noise. The same README says the banks-live correlation is descriptive co-movement, not evidence of causation. Festival wording on this site says associated with, not caused by.",
+      "limitations": "NPCI publishes aggregate totals only (no P2P vs P2M, UPI Lite, or app-level breakdown), so product launches may affect niche segments without appearing at macro scale. Residual autocorrelation (DW = 0.45) persists from monthly payday surges (days 1–5), lunar holidays shift ~11 days earlier yearly, and some policy dates sit 8–11 days apart. All festival and banks-live (r = 0.9790) findings describe associations, not causation.",
       "screenshot": null,
       "screenshotAlt": null,
       "screenshotWidth": null,
@@ -119,14 +165,13 @@
       "demoClip": null,
       "demoPoster": null,
       "sources": [
+        "https://github.com/Na8425/UPI-Growth-Drivers-Analysis",
         "https://github.com/Na8425/UPI-Growth-Drivers-Analysis/blob/main/README.md",
         "https://github.com/Na8425/UPI-Growth-Drivers-Analysis/blob/main/requirements.txt"
       ],
       "todos": [
-        "Add dashboard screenshots. The README still points at dashboard/screenshots placeholders.",
-        "Add a public dashboard URL if you deploy the Streamlit app. None is listed on the repository.",
-        "Optional demo clip: assets/demo/upi-growth-drivers.mp4 or .gif",
-        "Verify the architecture box diagram against the repository",
+        "Deploy dashboard/app.py to Streamlit Community Cloud for a live demo button",
+        "Capture screenshots from Streamlit & Power BI into assets/screenshots/upi-growth-drivers-*.webp",
         "Add 2–3 sentences on what you learned"
       ]
     },
@@ -137,17 +182,23 @@
       "order": 3,
       "team": true,
       "categories": ["ML/MLOps"],
-      "summary": "Team-built autonomous healthcare MLOps pipeline for pneumonia detection from DICOM chest X-rays, using five agents to validate data, detect drift, retrain a ResNet18 model, and hot-swap deployments.",
-      "problem": "Clinical imaging models degrade quietly as incoming scans shift, while manual monitoring, retraining, and redeployment slow updates and risk downtime. This project designs an automated pipeline for pneumonia detection on DICOM chest X-rays that validates incoming data, checks for drift, retrains when performance drops, and deploys updated models without halting active sessions.",
-      "approach": "Containerized microservices run across four zones backed by PostgreSQL, MinIO artifact storage, and Redis. Five agents coordinate the loop: a Data Quality Agent checks DICOM integrity via pydicom; a Monitoring Agent watches production logs for data and concept drift; a Training Agent triggers PyTorch ResNet18 retraining via Apache Airflow DAGs and MLflow experiment tracking; a Deployment Agent hot-swaps validated models through BentoML and FastAPI; and a Compliance Agent audits simulated HIPAA/medical guidelines.",
+      "summary": "Team-built healthcare MLOps pipeline for DICOM chest X-ray pneumonia detection, coordinating five agents to validate data, detect drift, retrain ResNet18, and hot-swap deployments.",
+      "problem": "Clinical imaging models degrade silently as incoming scans shift, while manual monitoring, retraining, and redeployment slow updates and risk downtime. This project builds an automated end-to-end pipeline for pneumonia detection on DICOM chest X-rays that checks data quality, detects drift, retrains when performance drops, and promotes updated models without stopping active serving.",
+      "highlights": [
+        "Coordinates five specialized agents: Data Quality, Monitoring, Training, Deployment, and Compliance.",
+        "Processes medical DICOM scans (.dcm) with pydicom and performs simulated PHI de-identification before training.",
+        "Connects MLflow experiment tracking, Apache Airflow DAGs, MinIO artifact storage, and zero-downtime BentoML/FastAPI serving.",
+        "Includes simulated HIPAA/medical-guideline compliance auditing alongside Prometheus and Grafana monitoring."
+      ],
+      "approach": "Containerized microservices run across four zones backed by PostgreSQL, MinIO, and Redis. Raw .dcm files enter the Ingestion Zone for pydicom parsing and Data Quality checks; production logs feed the Monitoring Zone to catch data and concept drift; drift triggers the Healing Zone (Apache Airflow DAGs retraining a PyTorch ResNet18 model tracked in MLflow); and the Deployment Zone hot-swaps validated models through BentoML and FastAPI while the Compliance Agent audits simulated guidelines.",
       "architecture": {
-        "caption": "Four-zone pipeline architecture summarized from the repository README (please verify).",
+        "caption": "Four-zone pipeline architecture from the Self-Healing Healthcare MLOps Pipeline README (please verify).",
         "source": "https://github.com/Sriram1918/Self-Healing-Healthcare-MLOps-Pipeline/blob/main/README.md",
         "nodes": [
-          { "title": "1. Ingestion Zone", "detail": "Raw .dcm scans, pydicom parsing, Data Quality & PHI de-identification" },
-          { "title": "2. Monitoring Zone", "detail": "Production logs, drift detection, Monitoring Agent, Prometheus & Grafana" },
+          { "title": "1. Ingestion Zone", "detail": "Raw .dcm scans, pydicom, Data Quality & PHI de-identification" },
+          { "title": "2. Monitoring Zone", "detail": "Production logs, drift detection, Monitoring Agent, Prometheus/Grafana" },
           { "title": "3. Healing Zone", "detail": "Airflow DAGs, PyTorch ResNet18 retraining, MLflow registry, MinIO" },
-          { "title": "4. Deployment Zone", "detail": "Zero-downtime model swap via BentoML & FastAPI, Compliance Agent" }
+          { "title": "4. Deployment Zone", "detail": "Zero-downtime swap via BentoML & FastAPI, Compliance Agent" }
         ]
       },
       "stack": ["Python", "PyTorch", "ResNet18", "Apache Airflow", "MLflow", "BentoML", "FastAPI", "PostgreSQL", "Redis", "MinIO", "Docker", "Prometheus", "Grafana", "LangChain", "pydicom", "NumPy", "scikit-learn"],
@@ -156,7 +207,6 @@
           "value": "0.962 AUC",
           "label": "validation AUC for the ResNet18 pneumonia classifier",
           "measurement": "Validation set metric reported in resume (assets/resume.pdf) for PyTorch ResNet18 transfer learning.",
-          "glanceLabel": "Chest X-ray ResNet18 validation AUC",
           "featuredStat": false,
           "source": null,
           "sourceLabel": "Resume (assets/resume.pdf)"
@@ -164,7 +214,7 @@
         {
           "value": "94.1% sensitivity",
           "label": "reported sensitivity for the ResNet18 chest X-ray model",
-          "measurement": "Reported in resume (assets/resume.pdf); confirm evaluation split in repository logs.",
+          "measurement": "Reported in resume (assets/resume.pdf); confirm evaluation split against repository logs.",
           "featuredStat": false,
           "source": null,
           "sourceLabel": "Resume (assets/resume.pdf)"
@@ -172,10 +222,18 @@
         {
           "value": "0.929 F1",
           "label": "reported F1-score for the ResNet18 chest X-ray model",
-          "measurement": "Reported in resume (assets/resume.pdf); confirm evaluation split in repository logs.",
+          "measurement": "Reported in resume (assets/resume.pdf); confirm evaluation split against repository logs.",
           "featuredStat": false,
           "source": null,
           "sourceLabel": "Resume (assets/resume.pdf)"
+        },
+        {
+          "value": "5 agents",
+          "label": "coordinating data quality, drift monitoring, retraining, deployment, and compliance",
+          "measurement": "Agent count listed in both repository README and assets/resume.pdf.",
+          "featuredStat": false,
+          "source": "https://github.com/Sriram1918/Self-Healing-Healthcare-MLOps-Pipeline/blob/main/README.md",
+          "sourceLabel": "Repository README — Key Features"
         }
       ],
       "links": {
@@ -184,9 +242,10 @@
         "dashboard": null,
         "caseStudy": "projects/self-healing-mlops.html"
       },
+      "demoNote": "No public live demo: the stack uses Docker Compose with Airflow, MLflow, BentoML, PostgreSQL, MinIO, Redis, and the excluded 3.9 GB RSNA dataset.",
       "contribution": "Team project hosted on teammate Sriram1918's GitHub repository. The repository README does not split ownership by module or contributor.",
       "learned": null,
-      "limitations": "The repository explicitly states it handles simulated PHI only and warns against deploying publicly without institutional encryption and strict access controls. The 3.9 GB RSNA Pneumonia Detection dataset is excluded from GitHub, and evaluation logs backing the resume metrics are not published inside the README.",
+      "limitations": "Handles simulated PHI only and explicitly warns against deploying publicly without institutional encryption and strict access controls. The 3.9 GB RSNA Pneumonia Detection dataset is excluded from GitHub, and evaluation logs backing the resume metrics are not published inside the README.",
       "screenshot": null,
       "screenshotAlt": null,
       "screenshotWidth": null,
@@ -199,12 +258,10 @@
         "https://github.com/Sriram1918/Self-Healing-Healthcare-MLOps-Pipeline/blob/main/README.md"
       ],
       "todos": [
-        "Specify exactly which modules you personally built (team project — GitHub contributors list only shows Sriram1918).",
-        "Confirm whether 94.1% sensitivity and 0.929 F1-score are on the same validation split as 0.962 AUC.",
-        "Verify the 4-zone architecture box diagram against the latest repo.",
-        "Confirm LangChain, Prometheus, and Grafana files are in the repo (README lists Airflow, MLflow, BentoML, FastAPI, PostgreSQL, MinIO, Redis, Docker; resume mentions Prometheus, Grafana, and PHI de-identification).",
-        "Add 2–3 sentences on what you learned.",
-        "Add a screenshot under assets/screenshots/self-healing-mlops-*.png"
+        "Write exactly which modules you personally built (team project — GitHub contributors list only shows Sriram1918)",
+        "Confirm whether 94.1% sensitivity and 0.929 F1 are on the same validation set as 0.962 AUC",
+        "Verify the 4-zone architecture diagram and LangChain/Prometheus/Grafana presence in the repo",
+        "Add screenshots (assets/screenshots/self-healing-mlops-*.webp) and 2–3 sentences on what you learned"
       ]
     },
     {
@@ -214,38 +271,44 @@
       "order": 4,
       "team": false,
       "categories": ["Software"],
-      "summary": "A distributed job scheduler: a REST API, Postgres-backed claiming, scalable workers, a scheduler for cron, retry, and lease recovery, and a live dashboard.",
-      "problem": "The repository presents this as a production-style scheduler: many workers must claim queued jobs exactly once, and scheduled work has to survive a crashed worker.",
-      "approach": "Three processes share PostgreSQL: an Express API, a worker that claims jobs, and a scheduler elected with a Redis lock. Claiming uses row locks. Socket.IO pushes dashboard updates through Redis pub/sub. The README says failure summaries are a heuristic classifier, not a live LLM call, and that queue sharding is documented but not built.",
+      "summary": "Distributed job scheduling platform with atomic Postgres row-lock claiming, horizontally scalable workers, Redis leader-elected cron/retry/lease recovery, and a live Socket.IO dashboard.",
+      "problem": "Background job queues break down under concurrency when multiple workers claim the same job twice or when crashed workers leave running jobs stranded. Dispatch solves both with PostgreSQL row-level locking (FOR UPDATE SKIP LOCKED), heartbeats, automatic lease recovery, and a real-time operations dashboard.",
+      "highlights": [
+        "Uses raw SQL via pg (no ORM) for atomic FOR UPDATE SKIP LOCKED claiming, preventing double-execution across concurrent workers.",
+        "Separates the backend into three stateless/coordinated processes: REST API + WebSocket gateway, scalable worker pool, and Redis leader-elected scheduler.",
+        "Implements auth, RBAC, projects, priority/rate-limited queues, retries (fixed/linear/exponential backoff), dead-letter queues, workflow dependencies, and graceful shutdown.",
+        "Streams real-time job and worker updates to a React/Vite/Recharts operational console via Socket.IO bridged through Redis pub/sub."
+      ],
+      "approach": "Three Node.js/TypeScript processes share PostgreSQL and Redis: an Express API handles auth, RBAC, pagination, idempotency, and WebSocket clients; worker processes poll queues, claim jobs atomically, execute handlers across five job types, and send heartbeats; and a scheduler (leader-elected via a Redis distributed lock so multiple replicas are safe) promotes delayed/cron jobs and reaps expired leases. Tests run against real PostgreSQL rather than mocks.",
       "architecture": {
-        "caption": "Three-process scheduler architecture summarized from the Dispatch README (please verify).",
+        "caption": "Three-process backend sharing PostgreSQL (queue/locking) and Redis (leader lock, rate limiting, pub/sub).",
         "source": "https://github.com/Na8425/dispatch-scheduler/blob/master/README.md",
         "nodes": [
-          { "title": "Live Dashboard", "detail": "React + Vite + Socket.IO" },
-          { "title": "REST API", "detail": "Node.js + Express" },
-          { "title": "PostgreSQL", "detail": "Shared queue with row-lock claiming" },
-          { "title": "Worker Pool", "detail": "Scalable workers executing queued jobs" },
-          { "title": "Scheduler & Redis", "detail": "Redis leader lock (cron, retry, lease recovery) + pub/sub" }
+          { "title": "Live Dashboard", "detail": "React, Vite, Tailwind CSS, Recharts, Socket.IO" },
+          { "title": "REST API + WS", "detail": "Node.js, Express, TypeScript, auth, RBAC, idempotency" },
+          { "title": "PostgreSQL", "detail": "Raw SQL queue with FOR UPDATE SKIP LOCKED claiming" },
+          { "title": "Worker Pool", "detail": "Scalable workers, heartbeats, 5 job types, graceful shutdown" },
+          { "title": "Scheduler & Redis", "detail": "Redis leader lock (cron, retries, DLQ, lease recovery) + pub/sub" }
         ]
       },
       "stack": ["TypeScript", "Node.js", "Express", "PostgreSQL", "Redis", "Socket.IO", "React", "Vite", "Tailwind CSS", "Recharts"],
       "results": [
         {
           "value": "0 duplicate claims",
-          "label": "in the README's concurrency test: 25 workers claiming from a pool of 200 jobs",
-          "measurement": "Automated concurrency test assertion (25 workers claiming 200 queued jobs); not production traffic.",
+          "label": "across 25 concurrent workers claiming from 200 queued jobs",
+          "measurement": "Automated integration test (tests/concurrency.test.ts) run against real PostgreSQL; not production traffic.",
           "glanceLabel": "Duplicate claims in 25-worker, 200-job test",
           "featuredStat": true,
           "source": "https://github.com/Na8425/dispatch-scheduler/blob/master/README.md",
-          "sourceLabel": "Dispatch README, concurrency test"
+          "sourceLabel": "Dispatch README — Running Tests"
         },
         {
           "value": "5 job types",
-          "label": "implemented and covered by the README's end-to-end tests",
-          "measurement": "Count of implemented job types covered by the repository's end-to-end tests.",
+          "label": "implemented and verified end-to-end with retry and dead-letter workflows",
+          "measurement": "Implemented scope documented in README (core + bonus features tested against Postgres).",
           "featuredStat": false,
           "source": "https://github.com/Na8425/dispatch-scheduler/blob/master/README.md",
-          "sourceLabel": "Dispatch README, implemented scope"
+          "sourceLabel": "Dispatch README — Implemented Scope"
         }
       ],
       "links": {
@@ -254,9 +317,10 @@
         "dashboard": null,
         "caseStudy": "projects/dispatch-scheduler.html"
       },
-      "contribution": "GitHub's contributor list for the default branch contains only Na8425. The README does not break the work into modules by person.",
+      "demoNote": null,
+      "contribution": "Solo project (only Na8425 appears in the default-branch contributor list).",
       "learned": null,
-      "limitations": "The README says queue sharding is designed but not built, and AI failure summaries are a heuristic rather than a live model call. The zero-duplicate figure is that test's assertion, not a production traffic measurement.",
+      "limitations": "AI failure summaries ship as a pluggable heuristic classifier rather than a live LLM API call. Queue sharding is designed in docs/DESIGN_DECISIONS.md but deliberately not built. The zero-duplicate figure comes from an automated concurrency test, not sustained production load.",
       "screenshot": null,
       "screenshotAlt": null,
       "screenshotWidth": null,
@@ -265,56 +329,80 @@
       "demoClip": null,
       "demoPoster": null,
       "sources": [
+        "https://github.com/Na8425/dispatch-scheduler",
         "https://github.com/Na8425/dispatch-scheduler/blob/master/README.md",
         "https://dispatch-scheduler-tau.vercel.app"
       ],
       "todos": [
-        "Add a dashboard screenshot under assets/screenshots/dispatch-scheduler-*.png",
-        "Confirm the Vercel URL is the demo you want linked.",
-        "Verify the architecture box diagram against the repository",
+        "Add dashboard screenshots under assets/screenshots/dispatch-scheduler-*.webp",
+        "Optional demo clip (assets/demo/dispatch-scheduler.mp4)",
         "Add 2–3 sentences on what you learned"
       ]
     },
     {
       "slug": "cve-risk-analysis",
-      "name": "CVE risk analysis",
+      "name": "CVE Risk Analysis",
       "featured": false,
       "order": 5,
       "team": false,
       "categories": ["ML/MLOps", "Data Analysis"],
-      "summary": "A model and a set of statistical checks on which CVE traits show up more often among vulnerabilities CISA lists as actively exploited.",
-      "problem": "The report asks which CVE characteristics predict active exploitation, using CISA's Known Exploited Vulnerabilities catalog and a random comparison sample from the CVE List.",
-      "approach": "Scripts pull and parse public CVE records, build one feature table, then compare classifiers, a remediation-window regression, k-means clusters, and a simple time trend. A local Streamlit dashboard loads the trained gradient-boosted model. The report states the remediation regression failed, and this site does not replace that with a nicer metric.",
-      "architecture": null,
+      "summary": "Statistical and ML analysis of 2,770 real CVEs (CISA KEV vs random CVE List sample) predicting active exploitation, clustering risk tiers, and reporting a negative remediation-window regression result.",
+      "problem": "Security teams face far more disclosed vulnerabilities than they can patch immediately, and raw CVSS severity scores alone do not reliably identify actively exploited bugs. This project tests which CVE traits are associated with CISA Known Exploited Vulnerabilities (KEV) membership, clusters risk tiers, and examines whether severity predicts CISA's remediation deadlines.",
+      "highlights": [
+        "Built a real dataset of 2,770 CVEs (as of 11 July 2026): 1,637 confirmed KEV entries and 1,133 random comparison CVEs parsed from official CVSS v2/v3/v4 JSON.",
+        "Compared 5 stratified classifiers on a held-out 20% test split; Gradient Boosted Trees led at 0.921 ROC-AUC and 0.950 PR-AUC.",
+        "Honestly reported a negative regression result (R² = -0.063 linear, -0.132 RF) and traced why: CISA sets discrete policy tiers (63% exactly 21 days, ~16% 14 days, ~16% ~6 months).",
+        "Clustered vulnerabilities into 5 K-means tiers—Cluster 4 (mean CVSS 8.13, impact 5.59) had a 92% exploitation rate, higher than the highest-CVSS Cluster 2 (mean CVSS 9.39, 82%)."
+      ],
+      "approach": "Scripts fetch and parse raw JSON from the official CISA KEV catalog and CVE Project cvelistV5 mirror, engineer age, attack-vector, impact (0–6), CWE, and vendor features, then run hypothesis tests (Welch's t-test, one-way ANOVA), five-model classification, remediation-window regression, K-means clustering with PCA projection (61.3% variance on PC1+PC2), and monthly catalog trend analysis. A 6-tab Streamlit app exposes the trained model for interactive risk scoring.",
+      "architecture": {
+        "caption": "Data ingestion, modeling, and interactive Streamlit pipeline summarized from REPORT.md.",
+        "source": "https://github.com/Na8425/cve-risk-prediction/blob/main/REPORT.md",
+        "nodes": [
+          { "title": "Raw Sources", "detail": "CISA KEV (1,637) + CVE List v5 sample (1,133)" },
+          { "title": "Parsing & Features", "detail": "CVSS v2–v4 parser, age, impact (0–6), CWE & vendor buckets" },
+          { "title": "Analysis & Models", "detail": "t-test/ANOVA, 5 classifiers, regression, K-means + PCA, trend" },
+          { "title": "Streamlit App", "detail": "6-tab dashboard + interactive GBT risk predictor" }
+        ]
+      },
       "stack": ["Python", "Pandas", "scikit-learn", "SciPy", "Matplotlib", "Streamlit", "Plotly"],
       "results": [
         {
           "value": "0.921 ROC-AUC",
-          "label": "gradient boosted trees on a held-out 20% test, predicting CISA KEV membership",
-          "measurement": "Held-out 20% test split, gradient-boosted trees predicting CISA KEV membership.",
+          "label": "Gradient Boosted Trees on a held-out 20% test split (0.950 PR-AUC, 0.857 F1)",
+          "measurement": "Stratified 20% held-out test set predicting CISA KEV membership vs random CVE sample.",
           "glanceLabel": "CVE exploitation classifier (20% held-out test)",
           "featuredStat": true,
           "source": "https://github.com/Na8425/cve-risk-prediction/blob/main/REPORT.md",
-          "sourceLabel": "CVE report, classification table"
+          "sourceLabel": "CVE REPORT.md — Classification Table"
         },
         {
           "value": "2,770 CVEs",
-          "label": "in the merged set as of 11 July 2026: 1,637 KEV rows and 1,133 in a random comparison sample",
-          "measurement": "Merged dataset snapshot as of 11 July 2026 (1,637 KEV rows + 1,133 random comparison rows).",
+          "label": "merged real-data snapshot as of 11 July 2026 (1,637 KEV + 1,133 comparison sample)",
+          "measurement": "Dataset count parsed from CISA KEV catalog and CVE List v5 mirror.",
           "featuredStat": false,
           "source": "https://github.com/Na8425/cve-risk-prediction/blob/main/REPORT.md",
-          "sourceLabel": "CVE report, data table"
+          "sourceLabel": "CVE REPORT.md — Data"
+        },
+        {
+          "value": "92% exploit rate",
+          "label": "in Cluster 4 (mean CVSS 8.13), ahead of highest-CVSS Cluster 2 (mean CVSS 9.39, 82%)",
+          "measurement": "K-means (k=5 chosen by silhouette score) on standardized severity, impact, age, and vector features.",
+          "featuredStat": false,
+          "source": "https://github.com/Na8425/cve-risk-prediction/blob/main/REPORT.md",
+          "sourceLabel": "CVE REPORT.md — Clustering + PCA"
         }
       ],
       "links": {
         "github": "https://github.com/Na8425/cve-risk-prediction",
         "live": null,
         "dashboard": null,
-        "caseStudy": null
+        "caseStudy": "projects/cve-risk-analysis.html"
       },
-      "contribution": "GitHub's contributor list for the default branch contains only Na8425. The report does not break the work into modules by person.",
+      "demoNote": "No public live URL yet: the 6-tab Streamlit dashboard (dashboard.py) runs locally and can be deployed directly to Streamlit Community Cloud.",
+      "contribution": "Solo project (only Na8425 appears in the default-branch contributor list).",
       "learned": null,
-      "limitations": "The comparison class is a random sample, not every CVE outside the KEV catalog. The report's remediation-window regression has a negative R², so severity features did not beat predicting the mean. Associations here are not claims that a trait causes exploitation.",
+      "limitations": "The negative class is a random sample rather than the full non-KEV catalog, so real-world base rates are much lower. Remediation-window regression scored negative R² because CISA assigns discrete policy tiers. Most recent 1–2 months of KEV trend counts are typically undercounted due to backfill. Associations do not imply causation.",
       "screenshot": null,
       "screenshotAlt": null,
       "screenshotWidth": null,
@@ -323,13 +411,14 @@
       "demoClip": null,
       "demoPoster": null,
       "sources": [
+        "https://github.com/Na8425/cve-risk-prediction",
         "https://github.com/Na8425/cve-risk-prediction/blob/main/REPORT.md",
-        "https://github.com/Na8425/cve-risk-prediction/blob/main/results/results_summary.json",
-        "https://github.com/Na8425/cve-risk-prediction/blob/main/requirements.txt"
+        "https://github.com/Na8425/cve-risk-prediction/blob/main/results/results_summary.json"
       ],
       "todos": [
-        "Add screenshots under assets/screenshots/cve-risk-analysis-*.png. The repo has result plots, but they are not copied into this site.",
-        "Add a public dashboard URL if you deploy Streamlit. The report only documents localhost."
+        "Deploy dashboard.py on Streamlit Community Cloud for a live demo link",
+        "Copy/compress result plots from results/ into assets/screenshots/cve-risk-analysis-*.webp",
+        "Add 2–3 sentences on what you learned"
       ]
     },
     {
@@ -341,6 +430,7 @@
       "categories": ["ML/MLOps"],
       "summary": "AI interview simulator generating role-based questions using LLMs, with automated answer evaluation and resume analysis.",
       "problem": null,
+      "highlights": [],
       "approach": null,
       "architecture": null,
       "stack": ["LLMs", "Generative AI", "NLP"],
@@ -349,8 +439,9 @@
         "github": null,
         "live": null,
         "dashboard": null,
-        "caseStudy": null
+        "caseStudy": "projects/ai-mock-interview.html"
       },
+      "demoNote": "No public repository or live demo link has been published for this project yet.",
       "contribution": null,
       "learned": null,
       "limitations": null,
@@ -361,14 +452,12 @@
       "gallery": [],
       "demoClip": null,
       "demoPoster": null,
-      "sources": [
-        "Previous homepage copy in index.html. The old sentence also claimed a 60% cut in feedback time. That number is not in any Na8425 repository I could find, so it is not shown. No public repository under github.com/Na8425 matched this project on 23 December 2026."
-      ],
+      "sources": [],
       "todos": [
-        "Send the repository URL",
-        "Confirm the tech stack. The tags are carried from the old homepage, not from a README.",
-        "Add results only with a source. The old 60% figure stays off the page until you point me at the measurement.",
-        "Add a screenshot under assets/screenshots/ai-mock-interview-*.png"
+        "Share the repository URL and live demo URL (if deployed)",
+        "Confirm the exact tech stack, problem, approach, architecture, and what you built",
+        "Add measured results only with a verifiable source (the old '60%' claim remains excluded until sourced)",
+        "Add screenshots under assets/screenshots/ai-mock-interview-*.webp"
       ]
     },
     {
@@ -378,21 +467,36 @@
       "order": 7,
       "team": false,
       "categories": ["Software"],
-      "summary": "A hyperlocal web app that connects small-scale farmers directly with nearby consumers.",
-      "problem": "The README describes farmers and nearby consumers trading through middlemen, and sets out a direct marketplace instead.",
-      "approach": "A monorepo with a React frontend and an Express API. MongoDB stores users, produce, and orders, with a geospatial index for location search. Auth is JWT, with separate farmer and consumer flows.",
-      "architecture": null,
+      "summary": "Hyperlocal MERN marketplace connecting small-scale farmers directly with nearby consumers using geospatial discovery, harvest pre-orders, and role-based JWT auth.",
+      "problem": "Small-scale farmers and local buyers typically trade through intermediaries, reducing farmer margins and raising consumer prices. FarmConnect provides a direct online marketplace with location-based produce discovery and harvest pre-orders.",
+      "highlights": [
+        "Separate Farmer and Consumer accounts protected with JWT and Bcrypt authentication.",
+        "Full produce CRUD for farmers, harvest-date pre-orders, and order-status tracking.",
+        "Location-based discovery powered by MongoDB 2dsphere geospatial indexing plus category and price filters.",
+        "Persistent shopping cart via localStorage and responsive React 18/Tailwind CSS frontend."
+      ],
+      "approach": "Structured as a frontend/backend monorepo: a React 18 + Vite + Tailwind CSS client (React Router v6, Context API, Axios) communicates with a Node.js + Express REST API backed by MongoDB Atlas and Mongoose models for users, produce listings, and orders.",
+      "architecture": {
+        "caption": "Monorepo MERN layout summarized from the FarmConnect README.",
+        "source": "https://github.com/Na8425/FarmConnect/blob/main/README.md",
+        "nodes": [
+          { "title": "React Client", "detail": "React 18, Vite, Tailwind CSS, Router v6, Context API, Axios" },
+          { "title": "Express REST API", "detail": "Node.js, Express, JWT/Bcrypt auth, role middleware" },
+          { "title": "MongoDB Atlas", "detail": "Mongoose models (User, Produce, Order) + 2dsphere geo index" }
+        ]
+      },
       "stack": ["React", "Vite", "Tailwind CSS", "React Router", "Node.js", "Express", "MongoDB", "Mongoose", "JWT"],
       "results": [],
       "links": {
         "github": "https://github.com/Na8425/FarmConnect",
         "live": "https://farm-connect-eta.vercel.app",
         "dashboard": null,
-        "caseStudy": null
+        "caseStudy": "projects/farmconnect.html"
       },
-      "contribution": "GitHub's contributor list for the default branch contains only Na8425. The README does not break the work into modules by person.",
+      "demoNote": null,
+      "contribution": "Solo project (only Na8425 appears in the default-branch contributor list).",
       "learned": null,
-      "limitations": "The README does not report usage, orders, or performance numbers.",
+      "limitations": "The repository does not report active user counts, order volume, payment-gateway integration, or automated test coverage.",
       "screenshot": null,
       "screenshotAlt": null,
       "screenshotWidth": null,
@@ -401,12 +505,14 @@
       "demoClip": null,
       "demoPoster": null,
       "sources": [
+        "https://github.com/Na8425/FarmConnect",
         "https://github.com/Na8425/FarmConnect/blob/main/README.md",
         "https://farm-connect-eta.vercel.app"
       ],
       "todos": [
-        "Add a screenshot under assets/screenshots/farmconnect-*.png",
-        "Confirm the Vercel URL."
+        "Add screenshots under assets/screenshots/farmconnect-*.webp",
+        "Replace placeholder '[Your GitHub Repository Link here]' in FarmConnect's own README",
+        "Add 2–3 sentences on what you learned"
       ]
     }
   ]

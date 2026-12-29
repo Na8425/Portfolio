@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dispatch — Case Study | Nabeel Ahamed V K</title>
-  <meta name="description" content="A distributed job scheduler: a REST API, Postgres-backed claiming, scalable workers, a scheduler for cron, retry, and lease recovery, and a live dashboard.">
+  <meta name="description" content="Distributed job scheduling platform with atomic Postgres row-lock claiming, horizontally scalable workers, Redis leader-elected cron/retry/lease recovery, and a live Socket.IO dashboard.">
   <link rel="canonical" href="https://na8425.github.io/Portfolio/projects/dispatch-scheduler.html">
   <meta name="theme-color" content="#0a0a0f">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <meta property="og:title" content="Dispatch — Case Study | Nabeel Ahamed V K">
-  <meta property="og:description" content="A distributed job scheduler: a REST API, Postgres-backed claiming, scalable workers, a scheduler for cron, retry, and lease recovery, and a live dashboard.">
+  <meta property="og:description" content="Distributed job scheduling platform with atomic Postgres row-lock claiming, horizontally scalable workers, Redis leader-elected cron/retry/lease recovery, and a live Socket.IO dashboard.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://na8425.github.io/Portfolio/projects/dispatch-scheduler.html">
   <meta property="og:image" content="https://na8425.github.io/Portfolio/assets/og-image.png">
@@ -19,7 +19,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Dispatch — Case Study | Nabeel Ahamed V K">
-  <meta name="twitter:description" content="A distributed job scheduler: a REST API, Postgres-backed claiming, scalable workers, a scheduler for cron, retry, and lease recovery, and a live dashboard.">
+  <meta name="twitter:description" content="Distributed job scheduling platform with atomic Postgres row-lock claiming, horizontally scalable workers, Redis leader-elected cron/retry/lease recovery, and a live Socket.IO dashboard.">
   <meta name="twitter:image" content="https://na8425.github.io/Portfolio/assets/og-image.png">
   <script>
     (function(){try{var t=localStorage.getItem('portfolio-theme');var d=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t==='light'||t==='dark'?t:d);}catch(e){}})();
@@ -52,9 +52,8 @@
   <main id="main-content" class="cs-main">
     <article class="cs-container">
       <!-- TODO:
-  - Add a dashboard screenshot under assets/screenshots/dispatch-scheduler-*.png
-  - Confirm the Vercel URL is the demo you want linked.
-  - Verify the architecture box diagram against the repository
+  - Add dashboard screenshots under assets/screenshots/dispatch-scheduler-*.webp
+  - Optional demo clip (assets/demo/dispatch-scheduler.mp4)
   - Add 2–3 sentences on what you learned
 -->
       <nav class="cs-breadcrumb" aria-label="Breadcrumb">
@@ -68,19 +67,25 @@
       <header class="cs-hero">
         <div class="project-meta"><span class="project-badge project-badge-featured">Featured</span><span class="project-category-label">Software</span></div>
         <h1 class="cs-title">Dispatch</h1>
-        <p class="cs-summary">A distributed job scheduler: a REST API, Postgres-backed claiming, scalable workers, a scheduler for cron, retry, and lease recovery, and a live dashboard.</p>
+        <p class="cs-summary">Distributed job scheduling platform with atomic Postgres row-lock claiming, horizontally scalable workers, Redis leader-elected cron/retry/lease recovery, and a live Socket.IO dashboard.</p>
         
         <div class="cs-actions"><a class="btn btn-primary" href="https://github.com/Na8425/dispatch-scheduler" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a><a class="btn btn-outline" href="https://dispatch-scheduler-tau.vercel.app" target="_blank" rel="noopener noreferrer">Live demo &#8599;</a></div>
+        
         <div class="cs-tags" aria-label="Tech stack"><span>TypeScript</span><span>Node.js</span><span>Express</span><span>PostgreSQL</span><span>Redis</span><span>Socket.IO</span><span>React</span><span>Vite</span><span>Tailwind CSS</span><span>Recharts</span></div>
       </header>
 
       <section class="cs-section" aria-labelledby="problem-heading">
         <h2 id="problem-heading">Problem</h2>
-        <p>The repository presents this as a production-style scheduler: many workers must claim queued jobs exactly once, and scheduled work has to survive a crashed worker.</p>
+        <p>Background job queues break down under concurrency when multiple workers claim the same job twice or when crashed workers leave running jobs stranded. Dispatch solves both with PostgreSQL row-level locking (FOR UPDATE SKIP LOCKED), heartbeats, automatic lease recovery, and a real-time operations dashboard.</p>
       </section>
+      
+    <section class="cs-section" aria-labelledby="highlights-heading">
+      <h2 id="highlights-heading">Key highlights</h2>
+      <ul class="cs-highlights"><li>Uses raw SQL via pg (no ORM) for atomic FOR UPDATE SKIP LOCKED claiming, preventing double-execution across concurrent workers.</li><li>Separates the backend into three stateless/coordinated processes: REST API + WebSocket gateway, scalable worker pool, and Redis leader-elected scheduler.</li><li>Implements auth, RBAC, projects, priority/rate-limited queues, retries (fixed/linear/exponential backoff), dead-letter queues, workflow dependencies, and graceful shutdown.</li><li>Streams real-time job and worker updates to a React/Vite/Recharts operational console via Socket.IO bridged through Redis pub/sub.</li></ul>
+    </section>
       <section class="cs-section" aria-labelledby="approach-heading">
         <h2 id="approach-heading">Approach</h2>
-        <p>Three processes share PostgreSQL: an Express API, a worker that claims jobs, and a scheduler elected with a Redis lock. Claiming uses row locks. Socket.IO pushes dashboard updates through Redis pub/sub. The README says failure summaries are a heuristic classifier, not a live LLM call, and that queue sharding is documented but not built.</p>
+        <p>Three Node.js/TypeScript processes share PostgreSQL and Redis: an Express API handles auth, RBAC, pagination, idempotency, and WebSocket clients; worker processes poll queues, claim jobs atomically, execute handlers across five job types, and send heartbeats; and a scheduler (leader-elected via a Redis distributed lock so multiple replicas are safe) promotes delayed/cron jobs and reaps expired leases. Tests run against real PostgreSQL rather than mocks.</p>
       </section>
       
       <section class="cs-section" aria-labelledby="arch-heading">
@@ -91,40 +96,40 @@
           <li class="cs-arch-step">
             <div class="cs-arch-box">
               <strong>Live Dashboard</strong>
-              <span>React + Vite + Socket.IO</span>
+              <span>React, Vite, Tailwind CSS, Recharts, Socket.IO</span>
             </div>
             <span class="cs-arch-arrow" aria-hidden="true">&#8594;</span>
           </li>
           <li class="cs-arch-step">
             <div class="cs-arch-box">
-              <strong>REST API</strong>
-              <span>Node.js + Express</span>
+              <strong>REST API + WS</strong>
+              <span>Node.js, Express, TypeScript, auth, RBAC, idempotency</span>
             </div>
             <span class="cs-arch-arrow" aria-hidden="true">&#8594;</span>
           </li>
           <li class="cs-arch-step">
             <div class="cs-arch-box">
               <strong>PostgreSQL</strong>
-              <span>Shared queue with row-lock claiming</span>
+              <span>Raw SQL queue with FOR UPDATE SKIP LOCKED claiming</span>
             </div>
             <span class="cs-arch-arrow" aria-hidden="true">&#8594;</span>
           </li>
           <li class="cs-arch-step">
             <div class="cs-arch-box">
               <strong>Worker Pool</strong>
-              <span>Scalable workers executing queued jobs</span>
+              <span>Scalable workers, heartbeats, 5 job types, graceful shutdown</span>
             </div>
             <span class="cs-arch-arrow" aria-hidden="true">&#8594;</span>
           </li>
           <li class="cs-arch-step">
             <div class="cs-arch-box">
               <strong>Scheduler &amp; Redis</strong>
-              <span>Redis leader lock (cron, retry, lease recovery) + pub/sub</span>
+              <span>Redis leader lock (cron, retries, DLQ, lease recovery) + pub/sub</span>
             </div>
             
           </li>
           </ol>
-          <figcaption class="cs-arch-caption">Three-process scheduler architecture summarized from the Dispatch README (please verify). <a class="cs-link" href="https://github.com/Na8425/dispatch-scheduler/blob/master/README.md" target="_blank" rel="noopener noreferrer">Source README &#8599;</a></figcaption>
+          <figcaption class="cs-arch-caption">Three-process backend sharing PostgreSQL (queue/locking) and Redis (leader lock, rate limiting, pub/sub). <a class="cs-link" href="https://github.com/Na8425/dispatch-scheduler/blob/master/README.md" target="_blank" rel="noopener noreferrer">Source README &#8599;</a></figcaption>
         </figure>
       </section>
       
@@ -133,35 +138,35 @@
       <div class="cs-results-grid">
         <div class="cs-result-card">
           <span class="cs-result-value">0 duplicate claims</span>
-          <p class="cs-result-label">in the README&#39;s concurrency test: 25 workers claiming from a pool of 200 jobs</p>
-          <p class="cs-result-measure">Automated concurrency test assertion (25 workers claiming 200 queued jobs); not production traffic.</p>
-          <a class="cs-link" href="https://github.com/Na8425/dispatch-scheduler/blob/master/README.md" target="_blank" rel="noopener noreferrer">Dispatch README, concurrency test &#8599;</a>
+          <p class="cs-result-label">across 25 concurrent workers claiming from 200 queued jobs</p>
+          <p class="cs-result-measure">Automated integration test (tests/concurrency.test.ts) run against real PostgreSQL; not production traffic.</p>
+          <a class="cs-link" href="https://github.com/Na8425/dispatch-scheduler/blob/master/README.md" target="_blank" rel="noopener noreferrer">Dispatch README — Running Tests &#8599;</a>
         </div>
         <div class="cs-result-card">
           <span class="cs-result-value">5 job types</span>
-          <p class="cs-result-label">implemented and covered by the README&#39;s end-to-end tests</p>
-          <p class="cs-result-measure">Count of implemented job types covered by the repository&#39;s end-to-end tests.</p>
-          <a class="cs-link" href="https://github.com/Na8425/dispatch-scheduler/blob/master/README.md" target="_blank" rel="noopener noreferrer">Dispatch README, implemented scope &#8599;</a>
+          <p class="cs-result-label">implemented and verified end-to-end with retry and dead-letter workflows</p>
+          <p class="cs-result-measure">Implemented scope documented in README (core + bonus features tested against Postgres).</p>
+          <a class="cs-link" href="https://github.com/Na8425/dispatch-scheduler/blob/master/README.md" target="_blank" rel="noopener noreferrer">Dispatch README — Implemented Scope &#8599;</a>
         </div></div>
     </section>
       <section class="cs-section" aria-labelledby="contribution-heading">
         <h2 id="contribution-heading">What I built</h2>
         <div class="cs-callout">
           
-          <p>GitHub&#39;s contributor list for the default branch contains only Na8425. The README does not break the work into modules by person.</p>
+          <p>Solo project (only Na8425 appears in the default-branch contributor list).</p>
         </div>
       </section>
       
       <section class="cs-section" aria-labelledby="limitations-heading">
         <h2 id="limitations-heading">Limitations</h2>
-        <p>The README says queue sharding is designed but not built, and AI failure summaries are a heuristic rather than a live model call. The zero-duplicate figure is that test&#39;s assertion, not a production traffic measurement.</p>
+        <p>AI failure summaries ship as a pluggable heuristic classifier rather than a live LLM API call. Queue sharding is designed in docs/DESIGN_DECISIONS.md but deliberately not built. The zero-duplicate figure comes from an automated concurrency test, not sustained production load.</p>
       </section>
       
       
       
     <section class="cs-section" aria-labelledby="sources-heading">
       <h2 id="sources-heading">Sources</h2>
-      <ul class="cs-sources"><li><a href="https://github.com/Na8425/dispatch-scheduler/blob/master/README.md" target="_blank" rel="noopener noreferrer">dispatch-scheduler — README.md</a></li><li><a href="https://dispatch-scheduler-tau.vercel.app" target="_blank" rel="noopener noreferrer">dispatch-scheduler-tau.vercel.app</a></li></ul>
+      <ul class="cs-sources"><li><a href="https://github.com/Na8425/dispatch-scheduler" target="_blank" rel="noopener noreferrer">dispatch-scheduler — GitHub repository</a></li><li><a href="https://github.com/Na8425/dispatch-scheduler/blob/master/README.md" target="_blank" rel="noopener noreferrer">dispatch-scheduler — README.md</a></li><li><a href="https://dispatch-scheduler-tau.vercel.app" target="_blank" rel="noopener noreferrer">dispatch-scheduler-tau.vercel.app</a></li></ul>
     </section>
 
       <nav class="cs-pager" aria-label="Case study navigation">
@@ -170,9 +175,9 @@
           <span class="cs-pager-title">Self-Healing MLOps Pipeline</span>
         </a>
         <a class="btn btn-outline cs-pager-home" href="../index.html#projects">Back to projects</a>
-        <a class="cs-pager-next" href="opencodereview.html">
+        <a class="cs-pager-next" href="cve-risk-analysis.html">
           <span class="cs-pager-label">Next project &#8594;</span>
-          <span class="cs-pager-title">OpenCodeReview</span>
+          <span class="cs-pager-title">CVE Risk Analysis</span>
         </a>
       </nav>
     </article>

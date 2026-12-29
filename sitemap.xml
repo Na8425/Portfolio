@@ -2,22 +2,34 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://na8425.github.io/Portfolio/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://na8425.github.io/Portfolio/projects/opencodereview.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://na8425.github.io/Portfolio/projects/upi-growth-drivers.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://na8425.github.io/Portfolio/projects/self-healing-mlops.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://na8425.github.io/Portfolio/projects/dispatch-scheduler.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://na8425.github.io/Portfolio/projects/cve-risk-analysis.html</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://na8425.github.io/Portfolio/projects/ai-mock-interview.html</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://na8425.github.io/Portfolio/projects/farmconnect.html</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
 </urlset>

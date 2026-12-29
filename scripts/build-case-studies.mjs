@@ -7,9 +7,8 @@ const projectsPath = join(rootDir, 'projects.json');
 const outDir = join(rootDir, 'projects');
 
 const data = JSON.parse(readFileSync(projectsPath, 'utf-8'));
-const featured = data.projects
-  .filter(p => p.featured)
-  .sort((a, b) => (a.order || 0) - (b.order || 0));
+const allProjects = [...data.projects].sort((a, b) => (a.order || 0) - (b.order || 0));
+const caseStudies = allProjects.filter(p => p.links && p.links.caseStudy === `projects/${p.slug}.html`);
 
 function esc(value) {
   return String(value ?? '')
@@ -202,12 +201,24 @@ function renderSources(sources) {
     </section>`;
 }
 
+function renderHighlights(highlights) {
+  if (!Array.isArray(highlights) || !highlights.length) return '';
+  const items = highlights.map(item => `<li>${esc(item)}</li>`).join('');
+  return `
+    <section class="cs-section" aria-labelledby="highlights-heading">
+      <h2 id="highlights-heading">Key highlights</h2>
+      <ul class="cs-highlights">${items}</ul>
+    </section>`;
+}
+
 function buildPage(project, index) {
-  const prev = featured[(index - 1 + featured.length) % featured.length];
-  const next = featured[(index + 1) % featured.length];
+  const prev = caseStudies[(index - 1 + caseStudies.length) % caseStudies.length];
+  const next = caseStudies[(index + 1) % caseStudies.length];
   const categories = Array.isArray(project.categories) ? project.categories : [];
   const badges = [
-    '<span class="project-badge project-badge-featured">Featured</span>',
+    project.featured
+      ? '<span class="project-badge project-badge-featured">Featured</span>'
+      : '<span class="project-badge">Project</span>',
     ...(project.team === true ? ['<span class="project-badge project-badge-team">Team project</span>'] : []),
     ...categories.map(c => `<span class="project-category-label">${esc(c)}</span>`)
   ].join('');
@@ -242,6 +253,10 @@ function buildPage(project, index) {
 
   const teamBanner = project.team === true && !project.contribution
     ? `<p class="cs-notice"><strong>Team project.</strong></p>`
+    : '';
+
+  const demoNoteBanner = !isSafeHttpUrl(links.live) && project.demoNote
+    ? `<p class="cs-demo-note">${esc(project.demoNote)}</p>`
     : '';
 
   const contributionSection = project.contribution
@@ -351,10 +366,12 @@ function buildPage(project, index) {
         <p class="cs-summary">${esc(project.summary || '')}</p>
         ${teamBanner}
         ${actionButtons.length ? `<div class="cs-actions">${actionButtons.join('')}</div>` : ''}
+        ${demoNoteBanner}
         ${stackTags ? `<div class="cs-tags" aria-label="Tech stack">${stackTags}</div>` : ''}
       </header>
 
       ${problemSection}
+      ${renderHighlights(project.highlights)}
       ${approachSection}
       ${renderArchitecture(project.architecture)}
       ${renderResults(project.results)}
@@ -398,7 +415,7 @@ function buildPage(project, index) {
 
 mkdirSync(outDir, { recursive: true });
 
-featured.forEach((project, idx) => {
+caseStudies.forEach((project, idx) => {
   const outPath = join(outDir, `${project.slug}.html`);
   writeFileSync(outPath, buildPage(project, idx), 'utf-8');
   console.log(`Generated ${outPath}`);

@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>OpenCodeReview — Case Study | Nabeel Ahamed V K</title>
-  <meta name="description" content="AI-powered code security analysis for the OWASP Top 10 2021, with a local Ollama path so a scan can stay on the machine.">
+  <meta name="description" content="Privacy-first AI code security platform that scans code against the OWASP Top 10 2021, maps findings to CWEs, and runs locally with Ollama so code never leaves the machine.">
   <link rel="canonical" href="https://na8425.github.io/Portfolio/projects/opencodereview.html">
   <meta name="theme-color" content="#0a0a0f">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <meta property="og:title" content="OpenCodeReview — Case Study | Nabeel Ahamed V K">
-  <meta property="og:description" content="AI-powered code security analysis for the OWASP Top 10 2021, with a local Ollama path so a scan can stay on the machine.">
+  <meta property="og:description" content="Privacy-first AI code security platform that scans code against the OWASP Top 10 2021, maps findings to CWEs, and runs locally with Ollama so code never leaves the machine.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://na8425.github.io/Portfolio/projects/opencodereview.html">
   <meta property="og:image" content="https://na8425.github.io/Portfolio/assets/og-image.png">
@@ -19,7 +19,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="OpenCodeReview — Case Study | Nabeel Ahamed V K">
-  <meta name="twitter:description" content="AI-powered code security analysis for the OWASP Top 10 2021, with a local Ollama path so a scan can stay on the machine.">
+  <meta name="twitter:description" content="Privacy-first AI code security platform that scans code against the OWASP Top 10 2021, maps findings to CWEs, and runs locally with Ollama so code never leaves the machine.">
   <meta name="twitter:image" content="https://na8425.github.io/Portfolio/assets/og-image.png">
   <script>
     (function(){try{var t=localStorage.getItem('portfolio-theme');var d=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t==='light'||t==='dark'?t:d);}catch(e){}})();
@@ -52,11 +52,9 @@
   <main id="main-content" class="cs-main">
     <article class="cs-container">
       <!-- TODO:
-  - Add a screenshot under assets/screenshots/opencodereview-*.png
-  - Add a live demo URL if one exists
-  - Add measured results only if they are in the repo or a write-up you provide
-  - Confirm whether anyone else should be credited
-  - Verify the architecture box diagram against the latest repo layout
+  - Add screenshots under assets/screenshots/opencodereview-*.webp
+  - Record a short local demo clip (assets/demo/opencodereview.mp4) since it cannot be hosted cheaply with local Ollama
+  - Add benchmark precision/recall metrics if measured
   - Add 2–3 sentences on what you learned
 -->
       <nav class="cs-breadcrumb" aria-label="Breadcrumb">
@@ -70,19 +68,25 @@
       <header class="cs-hero">
         <div class="project-meta"><span class="project-badge project-badge-featured">Featured</span><span class="project-category-label">ML/MLOps</span><span class="project-category-label">Software</span></div>
         <h1 class="cs-title">OpenCodeReview</h1>
-        <p class="cs-summary">AI-powered code security analysis for the OWASP Top 10 2021, with a local Ollama path so a scan can stay on the machine.</p>
+        <p class="cs-summary">Privacy-first AI code security platform that scans code against the OWASP Top 10 2021, maps findings to CWEs, and runs locally with Ollama so code never leaves the machine.</p>
         
         <div class="cs-actions"><a class="btn btn-primary" href="https://github.com/Na8425/openCode-Review" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a></div>
+        <p class="cs-demo-note">No public live demo: OpenCodeReview runs as a multi-container Docker Compose stack with local Ollama inference to keep scanned code on-machine.</p>
         <div class="cs-tags" aria-label="Tech stack"><span>TypeScript</span><span>React</span><span>Node.js</span><span>Express</span><span>PostgreSQL</span><span>pgvector</span><span>Python</span><span>FastAPI</span><span>Docker</span><span>Ollama</span><span>MCP</span></div>
       </header>
 
       <section class="cs-section" aria-labelledby="problem-heading">
         <h2 id="problem-heading">Problem</h2>
-        <p>The repository frames this as a code-security platform: flag OWASP Top 10 2021 issues, map them to CWEs, and suggest remediation, including a mode that does not send code to a cloud model.</p>
+        <p>Cloud AI code-review tools require sending proprietary source code to external APIs, and single-pass LLM reviews often produce noisy false positives. OpenCodeReview addresses both problems by offering full OWASP Top 10 2021 analysis with a second QA review pass and a local, network-isolated Ollama mode.</p>
       </section>
+      
+    <section class="cs-section" aria-labelledby="highlights-heading">
+      <h2 id="highlights-heading">Key highlights</h2>
+      <ul class="cs-highlights"><li>Covers all 10 OWASP Top 10 2021 categories with CWE mapping, remediation guidance, and a Selective Review mode for faster targeted scans.</li><li>Runs a second AI QA pass to flag false positives before developers act on findings.</li><li>Enforces privacy via three layers: strict origin-blocking middleware, local audit logging with privacy flags, and an internal Docker network (agentnet) with zero internet access.</li><li>Streams findings live to a React dashboard over WebSockets and includes a fine-tuning profile to train a custom Ollama model on confirmed findings.</li></ul>
+    </section>
       <section class="cs-section" aria-labelledby="approach-heading">
         <h2 id="approach-heading">Approach</h2>
-        <p>Docker Compose runs a React and TypeScript frontend, a Node.js and Express API, a Python FastAPI review agent with a second QA pass, an MCP server, and PostgreSQL with pgvector. The README puts the agent on an internal Docker network. .env.example names the provider options ollama, openai, anthropic, nvidia, and custom_ml, and also has a Gemini key. Those two files do not list the same set, so this site does not state a provider count.</p>
+        <p>Docker Compose orchestrates six core services across two isolated networks: a public bridge (reviewnet) linking the React 19/TypeScript frontend and Node.js/Express backend, and an internet-blocked internal network (agentnet) connecting the backend, the Python FastAPI review/QA agent, PostgreSQL 17 with pgvector, and local Ollama inference. An MCP server exposes repository context over FastAPI, and users can switch between local Ollama (default) and OpenAI, Anthropic, or NVIDIA NIM via environment variables.</p>
       </section>
       
       <section class="cs-section" aria-labelledby="arch-heading">
@@ -92,68 +96,90 @@
             
           <li class="cs-arch-step">
             <div class="cs-arch-box">
-              <strong>Web Frontend</strong>
-              <span>React + TypeScript</span>
+              <strong>Frontend</strong>
+              <span>React 19, Vite, TypeScript, Tailwind CSS (reviewnet)</span>
             </div>
             <span class="cs-arch-arrow" aria-hidden="true">&#8594;</span>
           </li>
           <li class="cs-arch-step">
             <div class="cs-arch-box">
-              <strong>API Server</strong>
-              <span>Node.js + Express</span>
+              <strong>Backend API</strong>
+              <span>Node.js, Express, Sequelize, WebSockets + audit logs</span>
             </div>
             <span class="cs-arch-arrow" aria-hidden="true">&#8594;</span>
           </li>
           <li class="cs-arch-step">
             <div class="cs-arch-box">
-              <strong>Review Agent</strong>
-              <span>Python FastAPI + 2nd QA pass (internal Docker network)</span>
+              <strong>Review &amp; QA Agent</strong>
+              <span>Python FastAPI agent + 2nd QA pass (internal agentnet)</span>
             </div>
             <span class="cs-arch-arrow" aria-hidden="true">&#8594;</span>
           </li>
           <li class="cs-arch-step">
             <div class="cs-arch-box">
-              <strong>Context &amp; Models</strong>
-              <span>MCP server + Ollama (local) or configured LLM provider</span>
+              <strong>MCP &amp; LLM Layer</strong>
+              <span>MCP server + Ollama (local default) or cloud provider</span>
             </div>
             <span class="cs-arch-arrow" aria-hidden="true">&#8594;</span>
           </li>
           <li class="cs-arch-step">
             <div class="cs-arch-box">
               <strong>Database</strong>
-              <span>PostgreSQL + pgvector</span>
+              <span>PostgreSQL 17 + pgvector</span>
             </div>
             
           </li>
           </ol>
-          <figcaption class="cs-arch-caption">Containerized layout summarized from the OpenCodeReview README (please verify). <a class="cs-link" href="https://github.com/Na8425/openCode-Review/blob/main/README.md" target="_blank" rel="noopener noreferrer">Source README &#8599;</a></figcaption>
+          <figcaption class="cs-arch-caption">Six-service Docker Compose layout across reviewnet (bridge) and agentnet (internal, no internet). <a class="cs-link" href="https://github.com/Na8425/openCode-Review/blob/main/README.md" target="_blank" rel="noopener noreferrer">Source README &#8599;</a></figcaption>
         </figure>
       </section>
       
+    <section class="cs-section" aria-labelledby="results-heading">
+      <h2 id="results-heading">Results</h2>
+      <div class="cs-results-grid">
+        <div class="cs-result-card">
+          <span class="cs-result-value">10 OWASP categories</span>
+          <p class="cs-result-label">full OWASP Top 10 2021 coverage with CWE mapping and selective-scan mode</p>
+          <p class="cs-result-measure">Implemented scan scope documented in README (full or targeted per category).</p>
+          <a class="cs-link" href="https://github.com/Na8425/openCode-Review/blob/main/README.md" target="_blank" rel="noopener noreferrer">OpenCodeReview README — Features &#8599;</a>
+        </div>
+        <div class="cs-result-card">
+          <span class="cs-result-value">4 LLM providers</span>
+          <p class="cs-result-label">supported in README: Ollama (local), OpenAI, Anthropic, and NVIDIA NIM</p>
+          <p class="cs-result-measure">Count listed in README Features (note: .env.example also includes custom_ml and a Gemini key).</p>
+          <a class="cs-link" href="https://github.com/Na8425/openCode-Review/blob/main/README.md" target="_blank" rel="noopener noreferrer">OpenCodeReview README — Features &#8599;</a>
+        </div>
+        <div class="cs-result-card">
+          <span class="cs-result-value">6 core services</span>
+          <p class="cs-result-label">containerized with Docker Compose (internal agentnet blocks outbound internet)</p>
+          <p class="cs-result-measure">Service count in README docker-compose tree (optional fine_tuner profile excluded).</p>
+          <a class="cs-link" href="https://github.com/Na8425/openCode-Review/blob/main/README.md" target="_blank" rel="noopener noreferrer">OpenCodeReview README — Architecture &#8599;</a>
+        </div></div>
+    </section>
       <section class="cs-section" aria-labelledby="contribution-heading">
         <h2 id="contribution-heading">What I built</h2>
         <div class="cs-callout">
           
-          <p>GitHub&#39;s contributor list for the default branch contains only Na8425. The README does not break the work into modules by person.</p>
+          <p>Solo project (only Na8425 appears in the default-branch contributor list).</p>
         </div>
       </section>
       
       <section class="cs-section" aria-labelledby="limitations-heading">
         <h2 id="limitations-heading">Limitations</h2>
-        <p>The README does not report detection precision, recall, or a false-positive rate.</p>
+        <p>Detection precision, recall, and false-positive rates are not benchmarked in the repository yet. README lists 4 LLM providers while .env.example also mentions custom_ml and a Gemini key, so provider options should be unified. Running locally requires Docker plus Ollama model weights.</p>
       </section>
       
       
       
     <section class="cs-section" aria-labelledby="sources-heading">
       <h2 id="sources-heading">Sources</h2>
-      <ul class="cs-sources"><li><a href="https://github.com/Na8425/openCode-Review/blob/main/README.md" target="_blank" rel="noopener noreferrer">openCode-Review — README.md</a></li><li><a href="https://github.com/Na8425/openCode-Review/blob/main/.env.example" target="_blank" rel="noopener noreferrer">openCode-Review — .env.example</a></li></ul>
+      <ul class="cs-sources"><li><a href="https://github.com/Na8425/openCode-Review" target="_blank" rel="noopener noreferrer">openCode-Review — GitHub repository</a></li><li><a href="https://github.com/Na8425/openCode-Review/blob/main/README.md" target="_blank" rel="noopener noreferrer">openCode-Review — README.md</a></li><li><a href="https://github.com/Na8425/openCode-Review/blob/main/.env.example" target="_blank" rel="noopener noreferrer">openCode-Review — .env.example</a></li></ul>
     </section>
 
       <nav class="cs-pager" aria-label="Case study navigation">
-        <a class="cs-pager-prev" href="dispatch-scheduler.html">
+        <a class="cs-pager-prev" href="farmconnect.html">
           <span class="cs-pager-label">&#8592; Previous project</span>
-          <span class="cs-pager-title">Dispatch</span>
+          <span class="cs-pager-title">FarmConnect</span>
         </a>
         <a class="btn btn-outline cs-pager-home" href="../index.html#projects">Back to projects</a>
         <a class="cs-pager-next" href="upi-growth-drivers.html">

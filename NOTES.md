@@ -84,6 +84,17 @@ If any of your projects genuinely use these and you want them displayed, add the
 - Populated `projects/self-healing-mlops.html` with Problem, Approach, 4-zone Architecture (`check this`), Results (`0.962 validation AUC`, `94.1% sensitivity`, `0.929 F1-score` — sourced from `assets/resume.pdf`), honest Team project attribution (GitHub contributors list shows only `Sriram1918`), Limitations (simulated PHI disclaimer, 3.9 GB RSNA dataset excluded), and Sources.
 - **Still needed from Nabeel:** exact module-by-module description of what *you personally* built, confirmation that `94.1%` sensitivity and `0.929` F1 are on the same validation set as `0.962` AUC, confirmation of LangChain/Prometheus/Grafana in the repo, and 2–3 sentences on what you learned.
 
+## All-Projects Case Study Rewrite (2026-12-29)
+
+Expanded case studies to cover **all 7 projects** (`projects/*.html`, added to `sitemap.xml`) in clear, plain English backed directly by each project's live GitHub README / `REPORT.md`:
+- **OpenCodeReview:** Added `10 OWASP categories`, `4 LLM providers` (README), and `6 core services` (README docker-compose tree; note `assets/resume.pdf` mentions 8 services and `.env.example` includes `custom_ml` + Gemini key).
+- **UPI Growth Drivers Analysis:** Added `2,054` daily / `128` monthly records, `0.0037%` reconciliation, `+208.3%` volume / `-23.0%` ticket size (`2022–2025`), `116.6%–144.4%` frequency share, `Holi -4.54%`, `0 / 14` policy events conclusive, `11/11` tests passing — all verbatim from `UPI-Growth-Drivers-Analysis/README.md`.
+- **Self-Healing MLOps Pipeline:** Added `5 agents` (both README and resume) alongside `0.962 AUC`, `94.1% sensitivity`, `0.929 F1` (`assets/resume.pdf`).
+- **Dispatch:** Expanded problem/highlights/architecture/limitations directly from `dispatch-scheduler/README.md` (`FOR UPDATE SKIP LOCKED`, `0 duplicate claims`, `5 job types`).
+- **CVE Risk Analysis:** Full case study page added with `2,770 CVEs`, `0.921 ROC-AUC`, `0.950 PR-AUC`, `0.857 F1`, negative regression (`R² = -0.063` linear, `-0.132` RF), and Cluster 4 (`92%` exploit rate vs Cluster 2 `82%`) from `cve-risk-prediction/REPORT.md`.
+- **FarmConnect:** Full case study page added from `FarmConnect/README.md` (with live Vercel demo `https://farm-connect-eta.vercel.app`).
+- **AI Mock Interview System:** Clean honest page generated; details remain minimal until repo URL and sourced results are supplied.
+
 ## Numbers Intentionally Excluded (Need Confirmation / Source)
 
 - **AI Mock Interview System — "60% cut in feedback time"** (in `HEAD:resume.pdf`, no repo/methodology source).
