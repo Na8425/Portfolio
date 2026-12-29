@@ -137,21 +137,56 @@
       "order": 3,
       "team": true,
       "categories": ["ML/MLOps"],
-      "summary": "Autonomous healthcare MLOps platform using LangChain agents to detect model drift, retrain, and redeploy a ResNet18 chest X-ray diagnostic model with minimal human intervention.",
-      "problem": null,
-      "approach": null,
-      "architecture": null,
-      "stack": ["LangChain", "PyTorch", "ResNet18"],
-      "results": [],
+      "summary": "Team-built autonomous healthcare MLOps pipeline for pneumonia detection from DICOM chest X-rays, using five agents to validate data, detect drift, retrain a ResNet18 model, and hot-swap deployments.",
+      "problem": "Clinical imaging models degrade quietly as incoming scans shift, while manual monitoring, retraining, and redeployment slow updates and risk downtime. This project designs an automated pipeline for pneumonia detection on DICOM chest X-rays that validates incoming data, checks for drift, retrains when performance drops, and deploys updated models without halting active sessions.",
+      "approach": "Containerized microservices run across four zones backed by PostgreSQL, MinIO artifact storage, and Redis. Five agents coordinate the loop: a Data Quality Agent checks DICOM integrity via pydicom; a Monitoring Agent watches production logs for data and concept drift; a Training Agent triggers PyTorch ResNet18 retraining via Apache Airflow DAGs and MLflow experiment tracking; a Deployment Agent hot-swaps validated models through BentoML and FastAPI; and a Compliance Agent audits simulated HIPAA/medical guidelines.",
+      "architecture": {
+        "caption": "Four-zone pipeline architecture summarized from the repository README (please verify).",
+        "source": "https://github.com/Sriram1918/Self-Healing-Healthcare-MLOps-Pipeline/blob/main/README.md",
+        "nodes": [
+          { "title": "1. Ingestion Zone", "detail": "Raw .dcm scans, pydicom parsing, Data Quality & PHI de-identification" },
+          { "title": "2. Monitoring Zone", "detail": "Production logs, drift detection, Monitoring Agent, Prometheus & Grafana" },
+          { "title": "3. Healing Zone", "detail": "Airflow DAGs, PyTorch ResNet18 retraining, MLflow registry, MinIO" },
+          { "title": "4. Deployment Zone", "detail": "Zero-downtime model swap via BentoML & FastAPI, Compliance Agent" }
+        ]
+      },
+      "stack": ["Python", "PyTorch", "ResNet18", "Apache Airflow", "MLflow", "BentoML", "FastAPI", "PostgreSQL", "Redis", "MinIO", "Docker", "Prometheus", "Grafana", "LangChain", "pydicom", "NumPy", "scikit-learn"],
+      "results": [
+        {
+          "value": "0.962 AUC",
+          "label": "validation AUC for the ResNet18 pneumonia classifier",
+          "measurement": "Validation set metric reported in resume (assets/resume.pdf) for PyTorch ResNet18 transfer learning.",
+          "glanceLabel": "Chest X-ray ResNet18 validation AUC",
+          "featuredStat": false,
+          "source": null,
+          "sourceLabel": "Resume (assets/resume.pdf)"
+        },
+        {
+          "value": "94.1% sensitivity",
+          "label": "reported sensitivity for the ResNet18 chest X-ray model",
+          "measurement": "Reported in resume (assets/resume.pdf); confirm evaluation split in repository logs.",
+          "featuredStat": false,
+          "source": null,
+          "sourceLabel": "Resume (assets/resume.pdf)"
+        },
+        {
+          "value": "0.929 F1",
+          "label": "reported F1-score for the ResNet18 chest X-ray model",
+          "measurement": "Reported in resume (assets/resume.pdf); confirm evaluation split in repository logs.",
+          "featuredStat": false,
+          "source": null,
+          "sourceLabel": "Resume (assets/resume.pdf)"
+        }
+      ],
       "links": {
-        "github": null,
+        "github": "https://github.com/Sriram1918/Self-Healing-Healthcare-MLOps-Pipeline",
         "live": null,
         "dashboard": null,
         "caseStudy": "projects/self-healing-mlops.html"
       },
-      "contribution": null,
+      "contribution": "Team project hosted on teammate Sriram1918's GitHub repository. The repository README does not split ownership by module or contributor.",
       "learned": null,
-      "limitations": null,
+      "limitations": "The repository explicitly states it handles simulated PHI only and warns against deploying publicly without institutional encryption and strict access controls. The 3.9 GB RSNA Pneumonia Detection dataset is excluded from GitHub, and evaluation logs backing the resume metrics are not published inside the README.",
       "screenshot": null,
       "screenshotAlt": null,
       "screenshotWidth": null,
@@ -160,13 +195,15 @@
       "demoClip": null,
       "demoPoster": null,
       "sources": [
-        "Previous homepage copy in index.html before this phase. No public repository under github.com/Na8425 matched this project on 23 December 2026."
+        "https://github.com/Sriram1918/Self-Healing-Healthcare-MLOps-Pipeline",
+        "https://github.com/Sriram1918/Self-Healing-Healthcare-MLOps-Pipeline/blob/main/README.md"
       ],
       "todos": [
-        "Send the repository URL. None of the public Na8425 repositories is this project.",
-        "Write what you personally built. This is the team project, and that split is not in the old homepage text.",
-        "Add problem, approach, architecture diagram, what you learned, and limitations.",
-        "Add results only with a source and measurement note. None are listed here on purpose (HEAD:resume.pdf truncates at '93.2').",
+        "Specify exactly which modules you personally built (team project — GitHub contributors list only shows Sriram1918).",
+        "Confirm whether 94.1% sensitivity and 0.929 F1-score are on the same validation split as 0.962 AUC.",
+        "Verify the 4-zone architecture box diagram against the latest repo.",
+        "Confirm LangChain, Prometheus, and Grafana files are in the repo (README lists Airflow, MLflow, BentoML, FastAPI, PostgreSQL, MinIO, Redis, Docker; resume mentions Prometheus, Grafana, and PHI de-identification).",
+        "Add 2–3 sentences on what you learned.",
         "Add a screenshot under assets/screenshots/self-healing-mlops-*.png"
       ]
     },

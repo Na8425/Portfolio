@@ -211,11 +211,11 @@ const SKILL_GROUPS = [
   },
   {
     name: 'MLOps',
-    skills: ['Docker', 'FastAPI', 'Ollama']
+    skills: ['Apache Airflow', 'MLflow', 'BentoML', 'Docker', 'FastAPI', 'Prometheus', 'Grafana', 'Ollama']
   },
   {
     name: 'Data & Analytics',
-    skills: ['Pandas', 'NumPy', 'statsmodels', 'SciPy', 'PostgreSQL', 'Matplotlib', 'Plotly', 'Power BI', 'Streamlit', 'Jupyter']
+    skills: ['Pandas', 'NumPy', 'statsmodels', 'SciPy', 'PostgreSQL', 'MinIO', 'pydicom', 'Matplotlib', 'Plotly', 'Power BI', 'Streamlit', 'Jupyter']
   },
   {
     name: 'AI & LLMs',

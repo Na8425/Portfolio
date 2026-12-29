@@ -76,7 +76,13 @@ If any of your projects genuinely use these and you want them displayed, add the
 - **OpenCodeReview** (`projects/opencodereview.html`) — **check this**
 - **UPI Growth Drivers Analysis** (`projects/upi-growth-drivers.html`) — **check this**
 - **Dispatch** (`projects/dispatch-scheduler.html`) — **check this**
-- **Self-Healing MLOps Pipeline** (`projects/self-healing-mlops.html`) — **omitted** (no repo/README yet)
+- **Self-Healing MLOps Pipeline** (`projects/self-healing-mlops.html`) — **check this** (4-zone architecture summarized from `Sriram1918/Self-Healing-Healthcare-MLOps-Pipeline` README)
+
+## Self-Healing MLOps Pipeline Update (2026-12-29)
+
+- Found the real repository hyperlink embedded inside `assets/resume.pdf`: `https://github.com/Sriram1918/Self-Healing-Healthcare-MLOps-Pipeline` (`HTTP 200 OK`).
+- Populated `projects/self-healing-mlops.html` with Problem, Approach, 4-zone Architecture (`check this`), Results (`0.962 validation AUC`, `94.1% sensitivity`, `0.929 F1-score` — sourced from `assets/resume.pdf`), honest Team project attribution (GitHub contributors list shows only `Sriram1918`), Limitations (simulated PHI disclaimer, 3.9 GB RSNA dataset excluded), and Sources.
+- **Still needed from Nabeel:** exact module-by-module description of what *you personally* built, confirmation that `94.1%` sensitivity and `0.929` F1 are on the same validation set as `0.962` AUC, confirmation of LangChain/Prometheus/Grafana in the repo, and 2–3 sentences on what you learned.
 
 ## Numbers Intentionally Excluded (Need Confirmation / Source)
 

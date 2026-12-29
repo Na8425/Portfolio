@@ -96,7 +96,7 @@ function renderResults(results) {
         : '';
       const sourceHtml = isSafeHttpUrl(r.source)
         ? `<a class="cs-link" href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">${esc(r.sourceLabel || 'Source')} &#8599;</a>`
-        : '';
+        : (r.sourceLabel ? `<span class="cs-source-note">Source: ${esc(r.sourceLabel)}</span>` : '');
       return `
         <div class="cs-result-card">
           <span class="cs-result-value">${esc(r.value)}</span>

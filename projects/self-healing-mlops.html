@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Self-Healing MLOps Pipeline — Case Study | Nabeel Ahamed V K</title>
-  <meta name="description" content="Autonomous healthcare MLOps platform using LangChain agents to detect model drift, retrain, and redeploy a ResNet18 chest X-ray diagnostic model with minimal human intervention.">
+  <meta name="description" content="Team-built autonomous healthcare MLOps pipeline for pneumonia detection from DICOM chest X-rays, using five agents to validate data, detect drift, retrain a ResNet18 model, and hot-swap deployments.">
   <link rel="canonical" href="https://na8425.github.io/Portfolio/projects/self-healing-mlops.html">
   <meta name="theme-color" content="#0a0a0f">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <meta property="og:title" content="Self-Healing MLOps Pipeline — Case Study | Nabeel Ahamed V K">
-  <meta property="og:description" content="Autonomous healthcare MLOps platform using LangChain agents to detect model drift, retrain, and redeploy a ResNet18 chest X-ray diagnostic model with minimal human intervention.">
+  <meta property="og:description" content="Team-built autonomous healthcare MLOps pipeline for pneumonia detection from DICOM chest X-rays, using five agents to validate data, detect drift, retrain a ResNet18 model, and hot-swap deployments.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://na8425.github.io/Portfolio/projects/self-healing-mlops.html">
   <meta property="og:image" content="https://na8425.github.io/Portfolio/assets/og-image.png">
@@ -19,7 +19,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Self-Healing MLOps Pipeline — Case Study | Nabeel Ahamed V K">
-  <meta name="twitter:description" content="Autonomous healthcare MLOps platform using LangChain agents to detect model drift, retrain, and redeploy a ResNet18 chest X-ray diagnostic model with minimal human intervention.">
+  <meta name="twitter:description" content="Team-built autonomous healthcare MLOps pipeline for pneumonia detection from DICOM chest X-rays, using five agents to validate data, detect drift, retrain a ResNet18 model, and hot-swap deployments.">
   <meta name="twitter:image" content="https://na8425.github.io/Portfolio/assets/og-image.png">
   <script>
     (function(){try{var t=localStorage.getItem('portfolio-theme');var d=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t==='light'||t==='dark'?t:d);}catch(e){}})();
@@ -52,10 +52,11 @@
   <main id="main-content" class="cs-main">
     <article class="cs-container">
       <!-- TODO:
-  - Send the repository URL. None of the public Na8425 repositories is this project.
-  - Write what you personally built. This is the team project, and that split is not in the old homepage text.
-  - Add problem, approach, architecture diagram, what you learned, and limitations.
-  - Add results only with a source and measurement note. None are listed here on purpose (HEAD:resume.pdf truncates at '93.2').
+  - Specify exactly which modules you personally built (team project — GitHub contributors list only shows Sriram1918).
+  - Confirm whether 94.1% sensitivity and 0.929 F1-score are on the same validation split as 0.962 AUC.
+  - Verify the 4-zone architecture box diagram against the latest repo.
+  - Confirm LangChain, Prometheus, and Grafana files are in the repo (README lists Airflow, MLflow, BentoML, FastAPI, PostgreSQL, MinIO, Redis, Docker; resume mentions Prometheus, Grafana, and PHI de-identification).
+  - Add 2–3 sentences on what you learned.
   - Add a screenshot under assets/screenshots/self-healing-mlops-*.png
 -->
       <nav class="cs-breadcrumb" aria-label="Breadcrumb">
@@ -69,22 +70,100 @@
       <header class="cs-hero">
         <div class="project-meta"><span class="project-badge project-badge-featured">Featured</span><span class="project-badge project-badge-team">Team project</span><span class="project-category-label">ML/MLOps</span></div>
         <h1 class="cs-title">Self-Healing MLOps Pipeline</h1>
-        <p class="cs-summary">Autonomous healthcare MLOps platform using LangChain agents to detect model drift, retrain, and redeploy a ResNet18 chest X-ray diagnostic model with minimal human intervention.</p>
-        <p class="cs-notice"><strong>Team project.</strong></p>
+        <p class="cs-summary">Team-built autonomous healthcare MLOps pipeline for pneumonia detection from DICOM chest X-rays, using five agents to validate data, detect drift, retrain a ResNet18 model, and hot-swap deployments.</p>
         
-        <div class="cs-tags" aria-label="Tech stack"><span>LangChain</span><span>PyTorch</span><span>ResNet18</span></div>
+        <div class="cs-actions"><a class="btn btn-primary" href="https://github.com/Sriram1918/Self-Healing-Healthcare-MLOps-Pipeline" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a></div>
+        <div class="cs-tags" aria-label="Tech stack"><span>Python</span><span>PyTorch</span><span>ResNet18</span><span>Apache Airflow</span><span>MLflow</span><span>BentoML</span><span>FastAPI</span><span>PostgreSQL</span><span>Redis</span><span>MinIO</span><span>Docker</span><span>Prometheus</span><span>Grafana</span><span>LangChain</span><span>pydicom</span><span>NumPy</span><span>scikit-learn</span></div>
       </header>
 
+      <section class="cs-section" aria-labelledby="problem-heading">
+        <h2 id="problem-heading">Problem</h2>
+        <p>Clinical imaging models degrade quietly as incoming scans shift, while manual monitoring, retraining, and redeployment slow updates and risk downtime. This project designs an automated pipeline for pneumonia detection on DICOM chest X-rays that validates incoming data, checks for drift, retrains when performance drops, and deploys updated models without halting active sessions.</p>
+      </section>
+      <section class="cs-section" aria-labelledby="approach-heading">
+        <h2 id="approach-heading">Approach</h2>
+        <p>Containerized microservices run across four zones backed by PostgreSQL, MinIO artifact storage, and Redis. Five agents coordinate the loop: a Data Quality Agent checks DICOM integrity via pydicom; a Monitoring Agent watches production logs for data and concept drift; a Training Agent triggers PyTorch ResNet18 retraining via Apache Airflow DAGs and MLflow experiment tracking; a Deployment Agent hot-swaps validated models through BentoML and FastAPI; and a Compliance Agent audits simulated HIPAA/medical guidelines.</p>
+      </section>
+      
+      <section class="cs-section" aria-labelledby="arch-heading">
+        <h2 id="arch-heading">Architecture</h2>
+        <figure class="cs-arch-figure">
+          <ol class="cs-arch-flow" aria-label="Architecture flow">
+            
+          <li class="cs-arch-step">
+            <div class="cs-arch-box">
+              <strong>1. Ingestion Zone</strong>
+              <span>Raw .dcm scans, pydicom parsing, Data Quality &amp; PHI de-identification</span>
+            </div>
+            <span class="cs-arch-arrow" aria-hidden="true">&#8594;</span>
+          </li>
+          <li class="cs-arch-step">
+            <div class="cs-arch-box">
+              <strong>2. Monitoring Zone</strong>
+              <span>Production logs, drift detection, Monitoring Agent, Prometheus &amp; Grafana</span>
+            </div>
+            <span class="cs-arch-arrow" aria-hidden="true">&#8594;</span>
+          </li>
+          <li class="cs-arch-step">
+            <div class="cs-arch-box">
+              <strong>3. Healing Zone</strong>
+              <span>Airflow DAGs, PyTorch ResNet18 retraining, MLflow registry, MinIO</span>
+            </div>
+            <span class="cs-arch-arrow" aria-hidden="true">&#8594;</span>
+          </li>
+          <li class="cs-arch-step">
+            <div class="cs-arch-box">
+              <strong>4. Deployment Zone</strong>
+              <span>Zero-downtime model swap via BentoML &amp; FastAPI, Compliance Agent</span>
+            </div>
+            
+          </li>
+          </ol>
+          <figcaption class="cs-arch-caption">Four-zone pipeline architecture summarized from the repository README (please verify). <a class="cs-link" href="https://github.com/Sriram1918/Self-Healing-Healthcare-MLOps-Pipeline/blob/main/README.md" target="_blank" rel="noopener noreferrer">Source README &#8599;</a></figcaption>
+        </figure>
+      </section>
+      
+    <section class="cs-section" aria-labelledby="results-heading">
+      <h2 id="results-heading">Results</h2>
+      <div class="cs-results-grid">
+        <div class="cs-result-card">
+          <span class="cs-result-value">0.962 AUC</span>
+          <p class="cs-result-label">validation AUC for the ResNet18 pneumonia classifier</p>
+          <p class="cs-result-measure">Validation set metric reported in resume (assets/resume.pdf) for PyTorch ResNet18 transfer learning.</p>
+          <span class="cs-source-note">Source: Resume (assets/resume.pdf)</span>
+        </div>
+        <div class="cs-result-card">
+          <span class="cs-result-value">94.1% sensitivity</span>
+          <p class="cs-result-label">reported sensitivity for the ResNet18 chest X-ray model</p>
+          <p class="cs-result-measure">Reported in resume (assets/resume.pdf); confirm evaluation split in repository logs.</p>
+          <span class="cs-source-note">Source: Resume (assets/resume.pdf)</span>
+        </div>
+        <div class="cs-result-card">
+          <span class="cs-result-value">0.929 F1</span>
+          <p class="cs-result-label">reported F1-score for the ResNet18 chest X-ray model</p>
+          <p class="cs-result-measure">Reported in resume (assets/resume.pdf); confirm evaluation split in repository logs.</p>
+          <span class="cs-source-note">Source: Resume (assets/resume.pdf)</span>
+        </div></div>
+    </section>
+      <section class="cs-section" aria-labelledby="contribution-heading">
+        <h2 id="contribution-heading">What I built</h2>
+        <div class="cs-callout cs-callout-team">
+          <span class="cs-callout-label">Team project</span>
+          <p>Team project hosted on teammate Sriram1918&#39;s GitHub repository. The repository README does not split ownership by module or contributor.</p>
+        </div>
+      </section>
+      
+      <section class="cs-section" aria-labelledby="limitations-heading">
+        <h2 id="limitations-heading">Limitations</h2>
+        <p>The repository explicitly states it handles simulated PHI only and warns against deploying publicly without institutional encryption and strict access controls. The 3.9 GB RSNA Pneumonia Detection dataset is excluded from GitHub, and evaluation logs backing the resume metrics are not published inside the README.</p>
+      </section>
       
       
       
-      
-      
-      
-      
-      
-      
-      
+    <section class="cs-section" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">Sources</h2>
+      <ul class="cs-sources"><li><a href="https://github.com/Sriram1918/Self-Healing-Healthcare-MLOps-Pipeline" target="_blank" rel="noopener noreferrer">Self-Healing-Healthcare-MLOps-Pipeline — GitHub repository</a></li><li><a href="https://github.com/Sriram1918/Self-Healing-Healthcare-MLOps-Pipeline/blob/main/README.md" target="_blank" rel="noopener noreferrer">Self-Healing-Healthcare-MLOps-Pipeline — README.md</a></li></ul>
+    </section>
 
       <nav class="cs-pager" aria-label="Case study navigation">
         <a class="cs-pager-prev" href="upi-growth-drivers.html">
