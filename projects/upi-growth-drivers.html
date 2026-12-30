@@ -14,13 +14,13 @@
   <meta property="og:description" content="End-to-end statistical and forecasting study across 2,054 daily NPCI UPI records separating long-term adoption, festival shifts, policy events, and 90-day forecasts.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://na8425.github.io/Portfolio/projects/upi-growth-drivers.html">
-  <meta property="og:image" content="https://na8425.github.io/Portfolio/assets/og-image.png">
+  <meta property="og:image" content="https://na8425.github.io/Portfolio/assets/screenshots/upi-growth-drivers-trend.webp">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="UPI Growth Drivers Analysis — Case Study | Nabeel Ahamed V K">
   <meta name="twitter:description" content="End-to-end statistical and forecasting study across 2,054 daily NPCI UPI records separating long-term adoption, festival shifts, policy events, and 90-day forecasts.">
-  <meta name="twitter:image" content="https://na8425.github.io/Portfolio/assets/og-image.png">
+  <meta name="twitter:image" content="https://na8425.github.io/Portfolio/assets/screenshots/upi-growth-drivers-trend.webp">
   <script>
     (function(){try{var t=localStorage.getItem('portfolio-theme');var d=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t==='light'||t==='dark'?t:d);}catch(e){}})();
   </script>
@@ -167,6 +167,40 @@
         <p>NPCI publishes aggregate totals only (no P2P vs P2M, UPI Lite, or app-level breakdown), so product launches may affect niche segments without appearing at macro scale. Residual autocorrelation (DW = 0.45) persists from monthly payday surges (days 1–5), lunar holidays shift ~11 days earlier yearly, and some policy dates sit 8–11 days apart. All festival and banks-live (r = 0.9790) findings describe associations, not causation.</p>
       </section>
       
+    <section class="cs-section" aria-labelledby="gallery-heading">
+      <h2 id="gallery-heading">Screenshots</h2>
+      <div class="cs-gallery-grid">
+        <button type="button" class="gallery-item" data-lightbox-index="0" data-src="../assets/screenshots/upi-growth-drivers-trend.webp" data-caption="Long-term daily UPI volume and value trend (2,054 continuous days)" aria-label="Open screenshot 1: Long-term UPI daily volume and value trend chart from May 2021 to December 2026">
+          <img src="../assets/screenshots/upi-growth-drivers-trend.webp" alt="Long-term UPI daily volume and value trend chart from May 2021 to December 2026" width="1280" height="800" loading="lazy" decoding="async">
+          <span class="gallery-caption">Long-term daily UPI volume and value trend (2,054 continuous days)</span>
+        </button>
+        <button type="button" class="gallery-item" data-lightbox-index="1" data-src="../assets/screenshots/upi-growth-drivers-festivals.webp" data-caption="Festival associations with 95% Newey-West HAC confidence intervals" aria-label="Open screenshot 2: Forest plot of festival effects on UPI daily volume with 95% Newey-West HAC confidence intervals">
+          <img src="../assets/screenshots/upi-growth-drivers-festivals.webp" alt="Forest plot of festival effects on UPI daily volume with 95% Newey-West HAC confidence intervals" width="1280" height="670" loading="lazy" decoding="async">
+          <span class="gallery-caption">Festival associations with 95% Newey-West HAC confidence intervals</span>
+        </button>
+        <button type="button" class="gallery-item" data-lightbox-index="2" data-src="../assets/screenshots/upi-growth-drivers-backtest.webp" data-caption="Rolling-origin backtest MAPE across 7d, 30d, and 90d horizons" aria-label="Open screenshot 3: Rolling-origin backtest MAPE comparison across 7d, 30d, and 90d forecast horizons">
+          <img src="../assets/screenshots/upi-growth-drivers-backtest.webp" alt="Rolling-origin backtest MAPE comparison across 7d, 30d, and 90d forecast horizons" width="1280" height="492" loading="lazy" decoding="async">
+          <span class="gallery-caption">Rolling-origin backtest MAPE across 7d, 30d, and 90d horizons</span>
+        </button>
+        <button type="button" class="gallery-item" data-lightbox-index="3" data-src="../assets/screenshots/upi-growth-drivers-forecast.webp" data-caption="90-day forward UPI volume forecast with 80% and 95% intervals" aria-label="Open screenshot 4: 90-day forward UPI daily volume forecast with 80% and 95% prediction intervals">
+          <img src="../assets/screenshots/upi-growth-drivers-forecast.webp" alt="90-day forward UPI daily volume forecast with 80% and 95% prediction intervals" width="1280" height="553" loading="lazy" decoding="async">
+          <span class="gallery-caption">90-day forward UPI volume forecast with 80% and 95% intervals</span>
+        </button></div>
+    </section>
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot gallery viewer" hidden>
+      <div class="lightbox-dialog">
+        <div class="lightbox-toolbar">
+          <span class="lightbox-counter" id="lightboxCounter" aria-live="polite"></span>
+          <button type="button" class="lightbox-btn" id="lightboxClose" aria-label="Close gallery">Close &#215;</button>
+        </div>
+        <div class="lightbox-stage">
+          <button type="button" class="lightbox-btn" id="lightboxPrev" aria-label="Previous screenshot">&#8592;</button>
+          <img class="lightbox-image" id="lightboxImage" src="" alt="">
+          <button type="button" class="lightbox-btn" id="lightboxNext" aria-label="Next screenshot">&#8594;</button>
+        </div>
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+      </div>
+    </div>
       
       
     <section class="cs-section" aria-labelledby="sources-heading">

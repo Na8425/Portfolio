@@ -95,6 +95,15 @@ Expanded case studies to cover **all 7 projects** (`projects/*.html`, added to `
 - **FarmConnect:** Full case study page added from `FarmConnect/README.md` (with live Vercel demo `https://farm-connect-eta.vercel.app`).
 - **AI Mock Interview System:** Clean honest page generated; details remain minimal until repo URL and sourced results are supplied.
 
+## Charts Added & Two Repos Added (2026-12-31)
+
+- Downloaded **11 real generated charts** from the project GitHub repos into `assets/originals/` (excluded from GitHub Pages deploy) and compressed to **WebP** (~399 KB total) in `assets/screenshots/`, wired into both project cards and interactive lightbox galleries:
+  - **UPI Growth Drivers Analysis:** 4 WebP charts (`trend`, `festivals`, `backtest`, `forecast`)
+  - **CVE Risk Analysis:** 4 WebP charts (`models`, `features`, `clusters`, `timeseries`)
+  - **Battery Health:** 3 WebP charts (`models`, `soh`, `preds`)
+- Added **`EV Battery Health Prediction`** (`projects/battery-health.html`) from `Na8425/Battery-health`: `34` NASA batteries, `1,415` rows, `n_test = 211` battery-level held-out rows; metrics from `outputs/metrics.json` (Random Forest `R² 0.352`, MAE `6.84`, RMSE `10.80`; XGBoost `R² 0.066`; MLP `R² -6.03`).
+- Added **`Urban Air Quality Forecasting (ST-GCN)`** (`projects/urban-air-quality-stgcn.html`) from `Na8425/Urban-Air-Quality-STGCN` (`master` branch): `12` Delhi-NCR CPCB stations, ChebConv `K=3` + GLU temporal architecture; no benchmark numbers shown because the repo's Results table is currently empty.
+
 ## Numbers Intentionally Excluded (Need Confirmation / Source)
 
 - **AI Mock Interview System — "60% cut in feedback time"** (in `HEAD:resume.pdf`, no repo/methodology source).

@@ -157,11 +157,40 @@
       "contribution": "Solo project (only Na8425 appears in the default-branch contributor list).",
       "learned": null,
       "limitations": "NPCI publishes aggregate totals only (no P2P vs P2M, UPI Lite, or app-level breakdown), so product launches may affect niche segments without appearing at macro scale. Residual autocorrelation (DW = 0.45) persists from monthly payday surges (days 1–5), lunar holidays shift ~11 days earlier yearly, and some policy dates sit 8–11 days apart. All festival and banks-live (r = 0.9790) findings describe associations, not causation.",
-      "screenshot": null,
-      "screenshotAlt": null,
-      "screenshotWidth": null,
-      "screenshotHeight": null,
-      "gallery": [],
+      "screenshot": "assets/screenshots/upi-growth-drivers-trend.webp",
+      "screenshotAlt": "Long-term UPI daily volume and value trend chart from May 2021 to December 2026",
+      "screenshotWidth": 1280,
+      "screenshotHeight": 800,
+      "gallery": [
+        {
+          "src": "assets/screenshots/upi-growth-drivers-trend.webp",
+          "alt": "Long-term UPI daily volume and value trend chart from May 2021 to December 2026",
+          "width": 1280,
+          "height": 800,
+          "caption": "Long-term daily UPI volume and value trend (2,054 continuous days)"
+        },
+        {
+          "src": "assets/screenshots/upi-growth-drivers-festivals.webp",
+          "alt": "Forest plot of festival effects on UPI daily volume with 95% Newey-West HAC confidence intervals",
+          "width": 1280,
+          "height": 670,
+          "caption": "Festival associations with 95% Newey-West HAC confidence intervals"
+        },
+        {
+          "src": "assets/screenshots/upi-growth-drivers-backtest.webp",
+          "alt": "Rolling-origin backtest MAPE comparison across 7d, 30d, and 90d forecast horizons",
+          "width": 1280,
+          "height": 492,
+          "caption": "Rolling-origin backtest MAPE across 7d, 30d, and 90d horizons"
+        },
+        {
+          "src": "assets/screenshots/upi-growth-drivers-forecast.webp",
+          "alt": "90-day forward UPI daily volume forecast with 80% and 95% prediction intervals",
+          "width": 1280,
+          "height": 553,
+          "caption": "90-day forward UPI volume forecast with 80% and 95% intervals"
+        }
+      ],
       "demoClip": null,
       "demoPoster": null,
       "sources": [
@@ -403,11 +432,40 @@
       "contribution": "Solo project (only Na8425 appears in the default-branch contributor list).",
       "learned": null,
       "limitations": "The negative class is a random sample rather than the full non-KEV catalog, so real-world base rates are much lower. Remediation-window regression scored negative R² because CISA assigns discrete policy tiers. Most recent 1–2 months of KEV trend counts are typically undercounted due to backfill. Associations do not imply causation.",
-      "screenshot": null,
-      "screenshotAlt": null,
-      "screenshotWidth": null,
-      "screenshotHeight": null,
-      "gallery": [],
+      "screenshot": "assets/screenshots/cve-risk-analysis-models.webp",
+      "screenshotAlt": "Model comparison chart across five classifiers predicting CISA KEV exploitation membership",
+      "screenshotWidth": 990,
+      "screenshotHeight": 550,
+      "gallery": [
+        {
+          "src": "assets/screenshots/cve-risk-analysis-models.webp",
+          "alt": "Model comparison chart across five classifiers predicting CISA KEV exploitation membership",
+          "width": 990,
+          "height": 550,
+          "caption": "Five-classifier comparison on the held-out 20% test set"
+        },
+        {
+          "src": "assets/screenshots/cve-risk-analysis-features.webp",
+          "alt": "Random Forest feature importance showing CVE age and CVSS base score dominating predictions",
+          "width": 770,
+          "height": 660,
+          "caption": "Random Forest feature importance (CVE age and CVSS base score lead)"
+        },
+        {
+          "src": "assets/screenshots/cve-risk-analysis-clusters.webp",
+          "alt": "PCA projection of five K-means CVE risk clusters",
+          "width": 770,
+          "height": 660,
+          "caption": "PCA projection of five K-means risk clusters (61.3% variance)"
+        },
+        {
+          "src": "assets/screenshots/cve-risk-analysis-timeseries.webp",
+          "alt": "Monthly new CISA KEV vulnerability additions from 2021 to July 2026 with linear trend",
+          "width": 990,
+          "height": 550,
+          "caption": "Monthly new CISA KEV entries (Jan 2021 – Jul 2026)"
+        }
+      ],
       "demoClip": null,
       "demoPoster": null,
       "sources": [
@@ -512,6 +570,157 @@
       "todos": [
         "Add screenshots under assets/screenshots/farmconnect-*.webp",
         "Replace placeholder '[Your GitHub Repository Link here]' in FarmConnect's own README",
+        "Add 2–3 sentences on what you learned"
+      ]
+    },
+    {
+      "slug": "battery-health",
+      "name": "EV Battery Health Prediction",
+      "featured": false,
+      "order": 8,
+      "team": false,
+      "categories": ["ML/MLOps", "Data Analysis"],
+      "summary": "Leakage-free machine learning pipeline predicting Lithium-ion battery State of Health (SOH) across 34 NASA PCoE battery cells with a battery-level split and Streamlit dashboard.",
+      "problem": "Random row-level splits leak battery identity across train and test sets and hide how poorly models generalize to unseen cells. This project predicts Lithium-ion battery State of Health (SOH) using strictly non-leaking features and evaluates Random Forest, XGBoost, and MLP on held-out batteries.",
+      "highlights": [
+        "Uses 34 NASA PCoE battery cells (up to 168 discharge cycles each, 1,415 total rows, zero missing raw values).",
+        "Enforces a strict target-leakage policy: excludes soh, capacity, initial_capacity, and future-derived rul from inputs.",
+        "Splits data by battery_id (~80% train batteries, ~20% held-out test batteries; 211 test rows) so no test cell is seen during training.",
+        "Compares Random Forest, XGBoost, and MLP honestly on the unseen-battery split inside a 5-page Streamlit dashboard."
+      ],
+      "approach": "main.py runs data loading and validation, generates 7 EDA plots, builds rolling voltage/temperature features and normalized cycle position without target leakage, performs a battery-level train/test split, trains Random Forest (200 trees), XGBoost (300 rounds, lr 0.05, max_depth 6), and an MLP (128-64-32, early stopping), saves models with joblib, and writes evaluation metrics to outputs/metrics.json for app.py.",
+      "architecture": {
+        "caption": "End-to-end leakage-free ML pipeline summarized from the Battery-health README.",
+        "source": "https://github.com/Na8425/Battery-health/blob/main/README.md",
+        "nodes": [
+          { "title": "NASA Cycle Data", "detail": "34 cells, up to 168 cycles, 1,415 rows" },
+          { "title": "Leakage-Free Features", "detail": "Rolling voltage/temp, diffs, normalized cycle (drops capacity/rul)" },
+          { "title": "Battery-Level Split", "detail": "RF, XGBoost & MLP trained on ~80% batteries (211 test rows)" },
+          { "title": "Streamlit App", "detail": "Overview, EDA, Model Results, SOH Predictor & Feature Importance" }
+        ]
+      },
+      "stack": ["Python", "Pandas", "NumPy", "scikit-learn", "XGBoost", "Matplotlib", "Seaborn", "Streamlit", "joblib"],
+      "results": [
+        {
+          "value": "R² 0.352 (RF)",
+          "label": "best held-out battery model: MAE 6.84, RMSE 10.80 (vs XGBoost R² 0.066, MLP R² -6.03)",
+          "measurement": "Battery-level held-out test set (n_test = 211 rows) from outputs/metrics.json.",
+          "featuredStat": false,
+          "source": "https://github.com/Na8425/Battery-health/blob/main/outputs/metrics.json",
+          "sourceLabel": "Battery-health outputs/metrics.json"
+        },
+        {
+          "value": "34 batteries",
+          "label": "1,415 total cycle-level rows from the NASA Battery PCoE dataset",
+          "measurement": "Dataset size reported in repository README.",
+          "featuredStat": false,
+          "source": "https://github.com/Na8425/Battery-health/blob/main/README.md",
+          "sourceLabel": "Battery-health README — Dataset"
+        }
+      ],
+      "links": {
+        "github": "https://github.com/Na8425/Battery-health",
+        "live": null,
+        "dashboard": null,
+        "caseStudy": "projects/battery-health.html"
+      },
+      "demoNote": "No public live URL yet: app.py runs locally with Streamlit and can be deployed to Streamlit Community Cloud.",
+      "contribution": "Solo project (only Na8425 appears in the default-branch contributor list).",
+      "learned": null,
+      "limitations": "Cross-battery generalization is genuinely difficult with only cycle, voltage, and temperature features—Random Forest reaches R² 0.352 while XGBoost (0.066) and MLP (-6.03) underperform on unseen cells. Also note battery_id_encoded is still listed among features in the README despite testing unseen cells, and richer electrochemical features (e.g. impedance, discharge curve shape) would likely help.",
+      "screenshot": "assets/screenshots/battery-health-models.webp",
+      "screenshotAlt": "Model comparison chart for Random Forest, XGBoost, and MLP predicting EV battery SOH",
+      "screenshotWidth": 1280,
+      "screenshotHeight": 424,
+      "gallery": [
+        {
+          "src": "assets/screenshots/battery-health-models.webp",
+          "alt": "Model comparison chart for Random Forest, XGBoost, and MLP predicting EV battery SOH",
+          "width": 1280,
+          "height": 424,
+          "caption": "MAE, RMSE, and R² comparison on held-out batteries"
+        },
+        {
+          "src": "assets/screenshots/battery-health-soh.webp",
+          "alt": "State of Health degradation curves across discharge cycles for NASA battery cells",
+          "width": 1280,
+          "height": 450,
+          "caption": "SOH degradation trajectories across NASA battery cells"
+        },
+        {
+          "src": "assets/screenshots/battery-health-preds.webp",
+          "alt": "Random Forest predicted versus actual State of Health and residual plot",
+          "width": 1280,
+          "height": 449,
+          "caption": "Random Forest predicted vs actual SOH and residuals"
+        }
+      ],
+      "demoClip": null,
+      "demoPoster": null,
+      "sources": [
+        "https://github.com/Na8425/Battery-health",
+        "https://github.com/Na8425/Battery-health/blob/main/README.md",
+        "https://github.com/Na8425/Battery-health/blob/main/outputs/metrics.json"
+      ],
+      "todos": [
+        "Update the old 'Historical Benchmark' table in Battery-health's own README to match outputs/metrics.json",
+        "Deploy app.py on Streamlit Community Cloud if you want a live demo button",
+        "Add 2–3 sentences on what you learned"
+      ]
+    },
+    {
+      "slug": "urban-air-quality-stgcn",
+      "name": "Urban Air Quality Forecasting (ST-GCN)",
+      "featured": false,
+      "order": 9,
+      "team": false,
+      "categories": ["ML/MLOps"],
+      "summary": "Spatio-Temporal Graph Convolutional Network (ST-GCN) modeling 12 Delhi-NCR CPCB monitoring stations as a graph to forecast PM2.5/AQI 1h–24h ahead, with FastAPI and a React/Leaflet map.",
+      "problem": "Traditional station-by-station air-quality forecasting models ignore spatial correlations—how pollution diffuses across neighboring monitoring stations driven by geography and wind. This project models 12 Delhi-NCR CPCB stations simultaneously as a spatio-temporal graph.",
+      "highlights": [
+        "Models 12 CPCB monitoring stations across Delhi-NCR as graph nodes with distance-based edges.",
+        "Combines Chebyshev spectral graph convolutions (ChebConv, K=3) with gated causal temporal convolutions (GLU) across stacked ST-Conv blocks.",
+        "Targets multi-horizon forecasting (1h, 6h, 12h, and 24h ahead) from pollutant and weather features (PM2.5, PM10, SO2, NO2, CO, O3, wind, temp, pressure).",
+        "Pairs the PyTorch model with a FastAPI inference backend and a React + Leaflet map visualization."
+      ],
+      "approach": "Hourly pollutant and meteorological records are preprocessed into node-by-time-by-feature tensors (N×T×F) with a distance-based adjacency graph. Two ST-Conv blocks sandwich a K=3 ChebConv spatial layer between gated temporal convolutions (GLU) before projecting multi-horizon predictions via an output layer. FastAPI serves forecasts to the React + Leaflet dashboard.",
+      "architecture": {
+        "caption": "ST-GCN modeling and serving pipeline summarized from the Urban-Air-Quality-STGCN README.",
+        "source": "https://github.com/Na8425/Urban-Air-Quality-STGCN/blob/master/README.md",
+        "nodes": [
+          { "title": "CPCB Station Graph", "detail": "12 Delhi-NCR stations, hourly pollutants & weather (N×T×F)" },
+          { "title": "ST-Conv Blocks", "detail": "Temporal GLU → ChebConv (K=3) → Temporal GLU (×2)" },
+          { "title": "Multi-Horizon Output", "detail": "Simultaneous 1h, 6h, 12h, and 24h ahead forecasts" },
+          { "title": "Serving & Map UI", "detail": "FastAPI backend + React & Leaflet interactive map" }
+        ]
+      },
+      "stack": ["Python", "PyTorch", "FastAPI", "React", "Leaflet", "Docker"],
+      "results": [],
+      "links": {
+        "github": "https://github.com/Na8425/Urban-Air-Quality-STGCN",
+        "live": null,
+        "dashboard": null,
+        "caseStudy": "projects/urban-air-quality-stgcn.html"
+      },
+      "demoNote": "No public live demo or benchmark scores published yet: the repository README leaves its evaluation table blank until training runs are committed.",
+      "contribution": "Solo project (only Na8425 appears in the repository README/account).",
+      "learned": null,
+      "limitations": "The repository's Results table (LSTM baseline, GCN+LSTM, ST-GCN) is currently blank, so no accuracy numbers are claimed on this portfolio. Real-time deployment also depends on external CPCB/OpenAQ data availability and GPU training time.",
+      "screenshot": null,
+      "screenshotAlt": null,
+      "screenshotWidth": null,
+      "screenshotHeight": null,
+      "gallery": [],
+      "demoClip": null,
+      "demoPoster": null,
+      "sources": [
+        "https://github.com/Na8425/Urban-Air-Quality-STGCN",
+        "https://github.com/Na8425/Urban-Air-Quality-STGCN/blob/master/README.md"
+      ],
+      "todos": [
+        "Run training and add real benchmark numbers (MAE, RMSE, R², MAPE) vs LSTM baseline",
+        "Replace 'yourusername' placeholder in Urban-Air-Quality-STGCN README clone command",
+        "Add screenshots of the React/Leaflet dashboard under assets/screenshots/urban-air-quality-stgcn-*.webp",
         "Add 2–3 sentences on what you learned"
       ]
     }

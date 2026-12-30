@@ -207,7 +207,7 @@ const SKILL_GROUPS = [
   },
   {
     name: 'Machine Learning',
-    skills: ['PyTorch', 'ResNet18', 'scikit-learn']
+    skills: ['PyTorch', 'ResNet18', 'scikit-learn', 'XGBoost', 'joblib']
   },
   {
     name: 'MLOps',
@@ -215,7 +215,7 @@ const SKILL_GROUPS = [
   },
   {
     name: 'Data & Analytics',
-    skills: ['Pandas', 'NumPy', 'statsmodels', 'SciPy', 'PostgreSQL', 'MinIO', 'pydicom', 'Matplotlib', 'Plotly', 'Power BI', 'Streamlit', 'Jupyter']
+    skills: ['Pandas', 'NumPy', 'statsmodels', 'SciPy', 'PostgreSQL', 'MinIO', 'pydicom', 'Matplotlib', 'Seaborn', 'Plotly', 'Power BI', 'Streamlit', 'Jupyter']
   },
   {
     name: 'AI & LLMs',
@@ -223,7 +223,7 @@ const SKILL_GROUPS = [
   },
   {
     name: 'Web & Tools',
-    skills: ['React', 'React Router', 'Node.js', 'Express', 'Vite', 'Tailwind CSS', 'Socket.IO', 'Recharts', 'Redis', 'MongoDB', 'Mongoose', 'JWT']
+    skills: ['React', 'React Router', 'Leaflet', 'Node.js', 'Express', 'Vite', 'Tailwind CSS', 'Socket.IO', 'Recharts', 'Redis', 'MongoDB', 'Mongoose', 'JWT']
   }
 ];
 

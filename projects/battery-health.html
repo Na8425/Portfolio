@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EV Battery Health Prediction — Case Study | Nabeel Ahamed V K</title>
+  <meta name="description" content="Leakage-free machine learning pipeline predicting Lithium-ion battery State of Health (SOH) across 34 NASA PCoE battery cells with a battery-level split and Streamlit dashboard.">
+  <link rel="canonical" href="https://na8425.github.io/Portfolio/projects/battery-health.html">
+  <meta name="theme-color" content="#0a0a0f">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta property="og:title" content="EV Battery Health Prediction — Case Study | Nabeel Ahamed V K">
+  <meta property="og:description" content="Leakage-free machine learning pipeline predicting Lithium-ion battery State of Health (SOH) across 34 NASA PCoE battery cells with a battery-level split and Streamlit dashboard.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://na8425.github.io/Portfolio/projects/battery-health.html">
+  <meta property="og:image" content="https://na8425.github.io/Portfolio/assets/screenshots/battery-health-models.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EV Battery Health Prediction — Case Study | Nabeel Ahamed V K">
+  <meta name="twitter:description" content="Leakage-free machine learning pipeline predicting Lithium-ion battery State of Health (SOH) across 34 NASA PCoE battery cells with a battery-level split and Streamlit dashboard.">
+  <meta name="twitter:image" content="https://na8425.github.io/Portfolio/assets/screenshots/battery-health-models.webp">
+  <script>
+    (function(){try{var t=localStorage.getItem('portfolio-theme');var d=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t==='light'||t==='dark'?t:d);}catch(e){}})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="../styles.min.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="bg-gradient"></div>
+  <div class="bg-grid"></div>
+
+  <header class="header cs-header">
+    <nav class="nav container" aria-label="Primary">
+      <a href="../index.html" class="logo">N<span>.</span><span class="visually-hidden"> — Home</span></a>
+      <div class="nav-end">
+        <ul class="nav-links">
+          <li><a href="../index.html#projects">Projects</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Light mode (switch theme)" aria-pressed="false">Light</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="cs-main">
+    <article class="cs-container">
+      <!-- TODO:
+  - Update the old 'Historical Benchmark' table in Battery-health's own README to match outputs/metrics.json
+  - Deploy app.py on Streamlit Community Cloud if you want a live demo button
+  - Add 2–3 sentences on what you learned
+-->
+      <nav class="cs-breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="../index.html#projects">Projects</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">EV Battery Health Prediction</span>
+      </nav>
+
+      <header class="cs-hero">
+        <div class="project-meta"><span class="project-badge">Project</span><span class="project-category-label">ML/MLOps</span><span class="project-category-label">Data Analysis</span></div>
+        <h1 class="cs-title">EV Battery Health Prediction</h1>
+        <p class="cs-summary">Leakage-free machine learning pipeline predicting Lithium-ion battery State of Health (SOH) across 34 NASA PCoE battery cells with a battery-level split and Streamlit dashboard.</p>
+        
+        <div class="cs-actions"><a class="btn btn-primary" href="https://github.com/Na8425/Battery-health" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a></div>
+        <p class="cs-demo-note">No public live URL yet: app.py runs locally with Streamlit and can be deployed to Streamlit Community Cloud.</p>
+        <div class="cs-tags" aria-label="Tech stack"><span>Python</span><span>Pandas</span><span>NumPy</span><span>scikit-learn</span><span>XGBoost</span><span>Matplotlib</span><span>Seaborn</span><span>Streamlit</span><span>joblib</span></div>
+      </header>
+
+      <section class="cs-section" aria-labelledby="problem-heading">
+        <h2 id="problem-heading">Problem</h2>
+        <p>Random row-level splits leak battery identity across train and test sets and hide how poorly models generalize to unseen cells. This project predicts Lithium-ion battery State of Health (SOH) using strictly non-leaking features and evaluates Random Forest, XGBoost, and MLP on held-out batteries.</p>
+      </section>
+      
+    <section class="cs-section" aria-labelledby="highlights-heading">
+      <h2 id="highlights-heading">Key highlights</h2>
+      <ul class="cs-highlights"><li>Uses 34 NASA PCoE battery cells (up to 168 discharge cycles each, 1,415 total rows, zero missing raw values).</li><li>Enforces a strict target-leakage policy: excludes soh, capacity, initial_capacity, and future-derived rul from inputs.</li><li>Splits data by battery_id (~80% train batteries, ~20% held-out test batteries; 211 test rows) so no test cell is seen during training.</li><li>Compares Random Forest, XGBoost, and MLP honestly on the unseen-battery split inside a 5-page Streamlit dashboard.</li></ul>
+    </section>
+      <section class="cs-section" aria-labelledby="approach-heading">
+        <h2 id="approach-heading">Approach</h2>
+        <p>main.py runs data loading and validation, generates 7 EDA plots, builds rolling voltage/temperature features and normalized cycle position without target leakage, performs a battery-level train/test split, trains Random Forest (200 trees), XGBoost (300 rounds, lr 0.05, max_depth 6), and an MLP (128-64-32, early stopping), saves models with joblib, and writes evaluation metrics to outputs/metrics.json for app.py.</p>
+      </section>
+      
+      <section class="cs-section" aria-labelledby="arch-heading">
+        <h2 id="arch-heading">Architecture</h2>
+        <figure class="cs-arch-figure">
+          <ol class="cs-arch-flow" aria-label="Architecture flow">
+            
+          <li class="cs-arch-step">
+            <div class="cs-arch-box">
+              <strong>NASA Cycle Data</strong>
+              <span>34 cells, up to 168 cycles, 1,415 rows</span>
+            </div>
+            <span class="cs-arch-arrow" aria-hidden="true">&#8594;</span>
+          </li>
+          <li class="cs-arch-step">
+            <div class="cs-arch-box">
+              <strong>Leakage-Free Features</strong>
+              <span>Rolling voltage/temp, diffs, normalized cycle (drops capacity/rul)</span>
+            </div>
+            <span class="cs-arch-arrow" aria-hidden="true">&#8594;</span>
+          </li>
+          <li class="cs-arch-step">
+            <div class="cs-arch-box">
+              <strong>Battery-Level Split</strong>
+              <span>RF, XGBoost &amp; MLP trained on ~80% batteries (211 test rows)</span>
+            </div>
+            <span class="cs-arch-arrow" aria-hidden="true">&#8594;</span>
+          </li>
+          <li class="cs-arch-step">
+            <div class="cs-arch-box">
+              <strong>Streamlit App</strong>
+              <span>Overview, EDA, Model Results, SOH Predictor &amp; Feature Importance</span>
+            </div>
+            
+          </li>
+          </ol>
+          <figcaption class="cs-arch-caption">End-to-end leakage-free ML pipeline summarized from the Battery-health README. <a class="cs-link" href="https://github.com/Na8425/Battery-health/blob/main/README.md" target="_blank" rel="noopener noreferrer">Source README &#8599;</a></figcaption>
+        </figure>
+      </section>
+      
+    <section class="cs-section" aria-labelledby="results-heading">
+      <h2 id="results-heading">Results</h2>
+      <div class="cs-results-grid">
+        <div class="cs-result-card">
+          <span class="cs-result-value">R² 0.352 (RF)</span>
+          <p class="cs-result-label">best held-out battery model: MAE 6.84, RMSE 10.80 (vs XGBoost R² 0.066, MLP R² -6.03)</p>
+          <p class="cs-result-measure">Battery-level held-out test set (n_test = 211 rows) from outputs/metrics.json.</p>
+          <a class="cs-link" href="https://github.com/Na8425/Battery-health/blob/main/outputs/metrics.json" target="_blank" rel="noopener noreferrer">Battery-health outputs/metrics.json &#8599;</a>
+        </div>
+        <div class="cs-result-card">
+          <span class="cs-result-value">34 batteries</span>
+          <p class="cs-result-label">1,415 total cycle-level rows from the NASA Battery PCoE dataset</p>
+          <p class="cs-result-measure">Dataset size reported in repository README.</p>
+          <a class="cs-link" href="https://github.com/Na8425/Battery-health/blob/main/README.md" target="_blank" rel="noopener noreferrer">Battery-health README — Dataset &#8599;</a>
+        </div></div>
+    </section>
+      <section class="cs-section" aria-labelledby="contribution-heading">
+        <h2 id="contribution-heading">What I built</h2>
+        <div class="cs-callout">
+          
+          <p>Solo project (only Na8425 appears in the default-branch contributor list).</p>
+        </div>
+      </section>
+      
+      <section class="cs-section" aria-labelledby="limitations-heading">
+        <h2 id="limitations-heading">Limitations</h2>
+        <p>Cross-battery generalization is genuinely difficult with only cycle, voltage, and temperature features—Random Forest reaches R² 0.352 while XGBoost (0.066) and MLP (-6.03) underperform on unseen cells. Also note battery_id_encoded is still listed among features in the README despite testing unseen cells, and richer electrochemical features (e.g. impedance, discharge curve shape) would likely help.</p>
+      </section>
+      
+    <section class="cs-section" aria-labelledby="gallery-heading">
+      <h2 id="gallery-heading">Screenshots</h2>
+      <div class="cs-gallery-grid">
+        <button type="button" class="gallery-item" data-lightbox-index="0" data-src="../assets/screenshots/battery-health-models.webp" data-caption="MAE, RMSE, and R² comparison on held-out batteries" aria-label="Open screenshot 1: Model comparison chart for Random Forest, XGBoost, and MLP predicting EV battery SOH">
+          <img src="../assets/screenshots/battery-health-models.webp" alt="Model comparison chart for Random Forest, XGBoost, and MLP predicting EV battery SOH" width="1280" height="424" loading="lazy" decoding="async">
+          <span class="gallery-caption">MAE, RMSE, and R² comparison on held-out batteries</span>
+        </button>
+        <button type="button" class="gallery-item" data-lightbox-index="1" data-src="../assets/screenshots/battery-health-soh.webp" data-caption="SOH degradation trajectories across NASA battery cells" aria-label="Open screenshot 2: State of Health degradation curves across discharge cycles for NASA battery cells">
+          <img src="../assets/screenshots/battery-health-soh.webp" alt="State of Health degradation curves across discharge cycles for NASA battery cells" width="1280" height="450" loading="lazy" decoding="async">
+          <span class="gallery-caption">SOH degradation trajectories across NASA battery cells</span>
+        </button>
+        <button type="button" class="gallery-item" data-lightbox-index="2" data-src="../assets/screenshots/battery-health-preds.webp" data-caption="Random Forest predicted vs actual SOH and residuals" aria-label="Open screenshot 3: Random Forest predicted versus actual State of Health and residual plot">
+          <img src="../assets/screenshots/battery-health-preds.webp" alt="Random Forest predicted versus actual State of Health and residual plot" width="1280" height="449" loading="lazy" decoding="async">
+          <span class="gallery-caption">Random Forest predicted vs actual SOH and residuals</span>
+        </button></div>
+    </section>
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot gallery viewer" hidden>
+      <div class="lightbox-dialog">
+        <div class="lightbox-toolbar">
+          <span class="lightbox-counter" id="lightboxCounter" aria-live="polite"></span>
+          <button type="button" class="lightbox-btn" id="lightboxClose" aria-label="Close gallery">Close &#215;</button>
+        </div>
+        <div class="lightbox-stage">
+          <button type="button" class="lightbox-btn" id="lightboxPrev" aria-label="Previous screenshot">&#8592;</button>
+          <img class="lightbox-image" id="lightboxImage" src="" alt="">
+          <button type="button" class="lightbox-btn" id="lightboxNext" aria-label="Next screenshot">&#8594;</button>
+        </div>
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+      </div>
+    </div>
+      
+      
+    <section class="cs-section" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">Sources</h2>
+      <ul class="cs-sources"><li><a href="https://github.com/Na8425/Battery-health" target="_blank" rel="noopener noreferrer">Battery-health — GitHub repository</a></li><li><a href="https://github.com/Na8425/Battery-health/blob/main/README.md" target="_blank" rel="noopener noreferrer">Battery-health — README.md</a></li><li><a href="https://github.com/Na8425/Battery-health/blob/main/outputs/metrics.json" target="_blank" rel="noopener noreferrer">Battery-health — outputs/metrics.json</a></li></ul>
+    </section>
+
+      <nav class="cs-pager" aria-label="Case study navigation">
+        <a class="cs-pager-prev" href="farmconnect.html">
+          <span class="cs-pager-label">&#8592; Previous project</span>
+          <span class="cs-pager-title">FarmConnect</span>
+        </a>
+        <a class="btn btn-outline cs-pager-home" href="../index.html#projects">Back to projects</a>
+        <a class="cs-pager-next" href="urban-air-quality-stgcn.html">
+          <span class="cs-pager-label">Next project &#8594;</span>
+          <span class="cs-pager-title">Urban Air Quality Forecasting (ST-GCN)</span>
+        </a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Nabeel Ahamed V K.</p>
+      <div class="footer-links">
+        <a href="https://github.com/Na8425" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/nabeel-ahamed-v-k-216730305/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="#main-content">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../case-study.min.js" defer></script>
+</body>
+</html>
